@@ -374,7 +374,7 @@ String FileManager::GetProgramDirectory()
         }
         uLength = static_cast<ULong>(iSize);
 #elif defined(PLATFORM_OS_WINDOWS)
-        uLength = GetModuleFileName(NULL, vBuffer.data(), static_cast<DWORD>(vBuffer.size()));
+        uLength = GetModuleFileNameW(NULL, vBuffer.data(), static_cast<DWORD>(vBuffer.size()));
 #else
         uLength = 0;
         break;

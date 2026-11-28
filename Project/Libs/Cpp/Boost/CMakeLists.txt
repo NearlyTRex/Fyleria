@@ -18,8 +18,7 @@ add_library(Boost STATIC
     orig/libs/program_options/src/split.cpp
     orig/libs/program_options/src/utf8_codecvt_facet.cpp
     orig/libs/program_options/src/value_semantic.cpp
-    orig/libs/program_options/src/variables_map.cpp
-    orig/libs/system/src/error_code.cpp)
+    orig/libs/program_options/src/variables_map.cpp)
 if(WIN32)
     target_sources(Boost PRIVATE
         orig/libs/filesystem/src/windows_file_codecvt.cpp

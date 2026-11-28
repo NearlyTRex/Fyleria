@@ -41,14 +41,15 @@ cmake --workflow --preset linux-release
 
 ### Windows
 
-Needs Visual Studio 2022 with the C++ workload. From any shell:
+Needs Visual Studio 2022 or newer with the C++ workload; CMake picks the newest one
+installed. From any shell:
 
 ```bash
 cmake --workflow --preset windows-debug
 cmake --workflow --preset windows-release
 ```
 
-To work in Visual Studio, open the generated `Build/windows/Fyleria.sln`, or open the folder
+To work in Visual Studio, open the generated solution in `Build/windows`, or open the folder
 and pick a preset.
 
 ## Third Party Libraries
