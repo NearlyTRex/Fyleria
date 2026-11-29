@@ -1,0 +1,27 @@
+# Fyleria is C++ and JavaScript; Python only runs TestRex, the pytest plugin
+# that holds the tests to their layout and quality and gates their coverage.
+# ./build.sh gates runs it with the C++ coverage options.
+
+[tool.pytest.ini_options]
+testpaths = ["Tests"]
+# The tree mirrors the source, so suites can hold files with the same basename
+addopts = "--strict-markers -ra --import-mode=importlib"
+# A parametrize list that comes back empty is a collection error, not a silent skip
+empty_parameter_set_mark = "fail_at_collect"
+
+[tool.testrex]
+suites = ["unit"]
+integration_suites = []
+# clang-format from the compiler's own LLVM release
+clang_format = "clang-format-23"
+# The C++ beside the tests that clang-format checks: the shared test support,
+# then each engine module as it is brought up to ENGINE.md's standard
+cpp_sources = ["Tests/support", "Project/Fyleria/Utility/Random.h", "Project/Fyleria/Utility/Random.cpp"]
+# The engine sources that have their mirrored tests; each module joins as it
+# is brought up to the standard, until this is the whole of Project/Fyleria
+require_tests_for = [
+    "Project/Fyleria/Character/CharacterGenerator.cpp",
+    "Project/Fyleria/Character/CharacterManager.cpp",
+    "Project/Fyleria/CharacterParty/CharacterPartyManager.cpp",
+    "Project/Fyleria/Utility/Random.cpp",
+]

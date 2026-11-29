@@ -80,3 +80,5 @@ Project/Libs/JavaScript/Screenfull/orig
 
 # Program
 FyleriaMain_*
+.pytest_cache
+.ruff_cache

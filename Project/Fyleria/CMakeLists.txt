@@ -17,6 +17,7 @@ configure_file("${PROJECT_SOURCE_DIR}/cmake/Version.cpp.in" "${FYLERIA_GENERATED
 add_library(FyleriaOptions INTERFACE)
 target_compile_features(FyleriaOptions INTERFACE cxx_std_23)
 target_compile_definitions(FyleriaOptions INTERFACE $<IF:$<CONFIG:Debug>,DEBUG,NDEBUG>)
+target_link_libraries(FyleriaOptions INTERFACE FyleriaInstrumentation)
 if(MSVC)
     target_compile_options(FyleriaOptions INTERFACE /bigobj)
     target_compile_definitions(FyleriaOptions INTERFACE
@@ -54,6 +55,10 @@ file(GLOB_RECURSE FYLERIA_LIB_SOURCES CONFIGURE_DEPENDS
 list(FILTER FYLERIA_LIB_SOURCES EXCLUDE REGEX "/Utility/Version\\.cpp$")
 add_library(FyleriaLib STATIC ${FYLERIA_LIB_SOURCES} "${FYLERIA_GENERATED_DIR}/Utility/Version.cpp")
 target_include_directories(FyleriaLib PUBLIC "${FYLERIA_GENERATED_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}")
+# The tests build with warnings as errors, which the engine's modules don't
+# meet until each is brought up to the same standard; until then they reach
+# its headers as system headers
+set_target_properties(FyleriaLib PROPERTIES SYSTEM TRUE)
 find_package(Threads REQUIRED)
 target_link_libraries(FyleriaLib PUBLIC
     FyleriaOptions
@@ -79,12 +84,3 @@ add_executable(FyleriaMain WIN32 Main/main.cpp)
 target_link_libraries(FyleriaMain PRIVATE FyleriaLib)
 add_dependencies(FyleriaMain ThirdPartyData)
 fyleria_program(FyleriaMain)
-
-# Unit tests
-file(GLOB_RECURSE FYLERIA_TEST_SOURCES CONFIGURE_DEPENDS
-    Test/*.cpp
-    TestFixture/*.cpp
-    TestSample/*.cpp)
-add_executable(FyleriaTest ${FYLERIA_TEST_SOURCES} Main/main-test.cpp)
-target_link_libraries(FyleriaTest PRIVATE FyleriaLib)
-fyleria_program(FyleriaTest)

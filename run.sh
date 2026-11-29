@@ -3,14 +3,15 @@
 #
 # Runs Bin/FyleriaMain_<platform>_<arch>_<config> from the repo root, where Data is, with any
 # arguments passed on. Debug is the default, as for build.sh; --release (or
-# FYLERIA_CONFIG=release) runs the Release build. --test runs FyleriaTest instead, so its own
-# arguments can be given; build.sh test runs it through ctest.
+# FYLERIA_CONFIG=release) runs the Release build. --test MODULE runs that module's test
+# program instead, so GoogleTest's own arguments can be given; build.sh test runs them all
+# through ctest.
 #
 #   ./run.sh                      # FyleriaMain, Debug
 #   ./run.sh --release            # FyleriaMain, Release
 #   ./run.sh --help               # arguments go to the program: its own help
-#   ./run.sh --test               # FyleriaTest, Debug
-#   ./run.sh --release --test
+#   ./run.sh --test Character     # FyleriaTestCharacter, Debug
+#   ./run.sh --test Character --gtest_filter='CharacterManagerTest.*'
 
 set -euo pipefail
 
@@ -23,7 +24,14 @@ while [ "$#" -gt 0 ]; do
     case "$1" in
         --debug) config=debug ;;
         --release) config=release ;;
-        --test) program=FyleriaTest ;;
+        --test)
+            if [ -z "${2:-}" ]; then
+                echo "run.sh: --test takes a module, as in --test Character" >&2
+                exit 2
+            fi
+            program="FyleriaTest$2"
+            shift
+            ;;
         --usage)
             sed -n '2,/^[^#]/{/^#/p}' "$0" | sed 's/^# \{0,1\}//'
             exit 0
