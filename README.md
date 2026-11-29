@@ -28,6 +28,7 @@ The third party libraries keep their own licenses; copies are in `Licenses`.
 |---|---|
 | `Project/Fyleria` | The engine: battle, characters, items, scenes, saves, and its unit tests |
 | `Project/Libs` | The third party libraries, each a git submodule under `orig` with a small CMake file beside it |
+| `Tests` | The unit tests, mirroring the source they test, the support they share, and TestRex's meta suite |
 | `Data` | What the programs load at run time: the config, the scenes' HTML, CSS and JavaScript, icons and trees |
 | `Bin` | Where the built programs land, next to `Data`, which they look for beside themselves |
 | `Build` | CMake's build trees, one per preset |
@@ -49,6 +50,8 @@ named for the platform, architecture and configuration (`FyleriaMain_linux_x86_6
 | Preset | Compiler | Build tree |
 |---|---|---|
 | `linux-debug`, `linux-release` | LLVM 23's clang and libc++ | `Build/linux` |
+| `linux-coverage` | The same, instrumented for coverage, with a `coverage` target | `Build/linux-coverage` |
+| `linux-asan` | The same, with AddressSanitizer and UndefinedBehaviorSanitizer | `Build/linux-asan` |
 | `windows-debug`, `windows-release` | MSVC, from Visual Studio 2022 or newer | `Build/windows` |
 
 ### Scripts
@@ -61,12 +64,35 @@ the rest:
 ./build.sh              # configure and build
 ./build.sh test         # and run the unit tests
 ./build.sh --release    # the same, Release
+./build.sh gates        # every check a change must pass (Linux)
 ./run.sh                # start FyleriaMain; further arguments go to it
-./run.sh --test         # start FyleriaTest
+./run.sh --test Character --gtest_filter='CharacterManagerTest.*'   # one module's tests
 ```
 
 Every `build.sh` run configures from the preset first, so a change to the presets, such as a new
 compiler, always reaches the build.
+
+### Tests
+
+The unit tests are [GoogleTest](https://github.com/google/googletest), fetched by CMake at a pinned
+release. Each test file mirrors the source it tests, so `Project/Fyleria/Character/CharacterManager.cpp`
+is tested by `Tests/unit/Project/Fyleria/Character/CharacterManager.test.cpp`, and each engine module's
+tests build into a program of their own, `FyleriaTestCharacter`, whose tests ctest runs one by one.
+They build with warnings as errors.
+
+`./build.sh gates` runs, in turn, and stops at the first that fails:
+
+- **coverage**: the tests on the `linux-coverage` preset, exported as an lcov tracefile, then
+  [TestRex](https://github.com/NearlyTRex/TestRex) over them. TestRex holds the tests to its rules,
+  checks them and the test support with clang-format, and fails below the coverage floor in
+  `build.sh`, which rises as each module is brought up to the standard. It runs from `Build/venv`,
+  made from the hash-locked `requirements-dev.txt`.
+- **tidy**: clang-tidy, with the checks in `.clang-tidy`, over the tests and the modules listed in
+  `cmake/FyleriaTidy.cmake`.
+- **asan**: the tests on the `linux-asan` preset.
+
+`./build.sh gates tidy asan` runs only the ones named. They need LLVM 23's clang-tidy,
+clang-format, llvm-profdata and llvm-cov, and `python3-venv`.
 
 ### Linux
 
@@ -103,7 +129,8 @@ Each library in `Project/Libs` is a submodule pointing at a fork under
 [NearlyTRex](https://github.com/NearlyTRex), kept in step with its upstream. Where Fyleria needs a
 change of its own, it lives on the fork's `dev` branch, which `.gitmodules` names; the rest follow
 their upstream's default branch. Boost is a plain import of each release's source archive
-rather than a fork, as upstream's own repository is a tree of submodules.
+rather than a fork, as upstream's own repository is a tree of submodules. GoogleTest, which only the
+tests use, is fetched by CMake at a pinned release and checked against its hash.
 
 A plain `git pull` or `git checkout` leaves the submodules where they were, so after either, bring
 them to the commits the branch records:
@@ -122,9 +149,9 @@ git config submodule.recurse true
 
 The workflows build on [NearlyTRex/Workflows](https://github.com/NearlyTRex/Workflows):
 
-- **CI** lints the shell scripts, Markdown, JSON, YAML and workflows, then builds and tests the
-  Debug and Release presets on Linux and Windows, on every push to `main` and every pull
-  request. ccache keeps the compiles between
+- **CI** lints the shell scripts, Markdown, JSON, YAML and workflows, runs the gates, and builds
+  and tests the Debug and Release presets on Linux and Windows, on every push to `main` and every
+  pull request. ccache keeps the compiles between
   runs on both, so a build recompiles only what changed. Each build's programs are kept as an
   artifact.
 - **Security** scans the history for leaked secrets, audits the workflows with zizmor, runs
@@ -157,6 +184,7 @@ The following libraries are used.
 [WebView](https://github.com/NearlyTRex/WebView)|C++|[MIT](https://opensource.org/license/mit)
 [WebView2 SDK](https://developer.microsoft.com/microsoft-edge/webview2/) (Windows, headers bundled with WebView)|C++|[BSD 3-Clause](https://opensource.org/license/bsd-3-clause)
 [WebKitGTK](https://webkitgtk.org) (Linux, the system's package)|C++|[LGPL](https://opensource.org/license/lgpl-license-html) / [BSD 2-Clause](https://opensource.org/license/bsd-2-clause)
+[GoogleTest](https://github.com/google/googletest) (tests only, fetched by CMake)|C++|[BSD 3-Clause](https://opensource.org/license/bsd-3-clause)
 [Bootstrap](https://github.com/NearlyTRex/Bootstrap)|JavaScript|[MIT](https://opensource.org/license/mit)
 [jQuery](https://github.com/NearlyTRex/jQuery)|JavaScript|[MIT](https://opensource.org/license/mit)
 [jQuery Terminal](https://github.com/NearlyTRex/jQueryTerminal)|JavaScript|[MIT](https://opensource.org/license/mit)

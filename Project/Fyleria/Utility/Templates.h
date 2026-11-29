@@ -8,6 +8,7 @@
 
 // Internal includes
 #include "Utility/Logging.h"
+#include "Utility/Random.h"
 
 namespace Gecko
 {
@@ -71,8 +72,7 @@ STDVector<T> ConvertRefListToCopyList(const STDVector<STDReferenceWrapper<T>>& v
 template <typename T>
 Bool DoesChanceSucceed(T varChance)
 {
-    RandomDevice device;
-    RandomGenerator gen(device());
+    RandomGenerator& gen = GetRandomGenerator();
     T varRandomValue = STDGenerateCanonical<T, 10>(gen);
     return (varRandomValue <= varChance);
 }
@@ -83,8 +83,7 @@ T GetRandomIntValue(T varMin, T varMax)
 {
     if(varMin < varMax)
     {
-        RandomDevice device;
-        RandomGenerator gen(device());
+        RandomGenerator& gen = GetRandomGenerator();
         STDUniformIntDistribution<T> dis(varMin, varMax);
         return dis(gen);
     }
@@ -97,8 +96,7 @@ T GetRandomRealValue(T varMin, T varMax)
 {
     if(varMin < varMax)
     {
-        RandomDevice device;
-        RandomGenerator gen(device());
+        RandomGenerator& gen = GetRandomGenerator();
         STDUniformRealDistribution<T> dis(varMin, varMax);
         return dis(gen);
     }
@@ -154,8 +152,7 @@ void RemoveVectorDuplicates(STDVector<T>& vVector)
 template <typename T>
 void ShuffleVector(STDVector<T>& vVector)
 {
-    RandomDevice device;
-    RandomGenerator gen(device());
+    RandomGenerator& gen = GetRandomGenerator();
     STDShuffleData(vVector.begin(), vVector.end(), gen);
 }
 

@@ -1,16 +1,14 @@
-// Fyleria Engine
-// Copyright (c) 2019 Go Go Gecko Productions. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+// SPDX-License-Identifier: BSD-2-Clause
 
-// Internal includes
-#include "TestSample/TestSamples.h"
+#include "support/Samples.h"
 
-namespace Gecko
-{
+#include <string>
+#include <string_view>
 
-// Empty ally character party
-const String EMPTY_ALLY_CHARACTER_PARTY = R"(
+namespace fyleria::test {
+namespace {
+
+constexpr std::string_view kEmptyAllyPartyJson = R"(
 {
     "AvailableTargetTypes": [
         "Ally1",
@@ -29,8 +27,7 @@ const String EMPTY_ALLY_CHARACTER_PARTY = R"(
 }
 )";
 
-// Empty enemy character party
-const String EMPTY_ENEMY_CHARACTER_PARTY = R"(
+constexpr std::string_view kEmptyEnemyPartyJson = R"(
 {
     "AvailableTargetTypes": [
         "Enemy1",
@@ -48,4 +45,15 @@ const String EMPTY_ENEMY_CHARACTER_PARTY = R"(
     "TakenTargetTypes": []
 }
 )";
-};
+
+} // namespace
+
+Gecko::CharacterParty EmptyAllyParty() {
+    return {std::string(kEmptyAllyPartyJson)};
+}
+
+Gecko::CharacterParty EmptyEnemyParty() {
+    return {std::string(kEmptyEnemyPartyJson)};
+}
+
+} // namespace fyleria::test

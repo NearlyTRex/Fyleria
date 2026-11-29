@@ -1,0 +1,81 @@
+# The engine's modules are held to these checks as each is brought up to the
+# standard; until then only the tests and the modules listed in
+# FYLERIA_TIDY_PATHS (cmake/FyleriaTidy.cmake) are checked, and the engine's
+# headers are read as system headers. Each check turned off says why:
+# swappable-parameter warnings fire on every pair of ids or counts, trailing
+# return types are a style the code doesn't use, short names such as i and x
+# are fine in a small scope, tests compare against literal expected values,
+# and the include cleaner can't see through the umbrella headers of Boost and
+# the other third-party libraries.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  clang-analyzer-*,
+  cppcoreguidelines-avoid-goto,
+  cppcoreguidelines-init-variables,
+  cppcoreguidelines-no-malloc,
+  cppcoreguidelines-pro-type-cstyle-cast,
+  cppcoreguidelines-slicing,
+  cppcoreguidelines-special-member-functions,
+  cppcoreguidelines-virtual-class-destructor,
+  misc-*,
+  -misc-include-cleaner,
+  -misc-non-private-member-variables-in-classes,
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  performance-*,
+  readability-*,
+  -readability-identifier-length,
+  -readability-magic-numbers,
+WarningsAsErrors: '*'
+HeaderFilterRegex: '/Tests/(support|mocks)/|/Project/Fyleria/Utility/Random\.h$'
+FormatStyle: file
+CheckOptions:
+  - key: readability-function-cognitive-complexity.Threshold
+    value: 25
+  # GoogleTest's macros expand to a function's worth of branches of their own
+  - key: readability-function-cognitive-complexity.IgnoreMacros
+    value: true
+  - key: cppcoreguidelines-special-member-functions.AllowSoleDefaultDtor
+    value: true
+  # The names ENGINE.md sets out: lower-case namespaces, PascalCase types and
+  # functions, camelCase variables, members with a trailing underscore, and
+  # constants with a k
+  - key: readability-identifier-naming.NamespaceCase
+    value: lower_case
+  # The engine's namespace until its modules move to fyleria
+  - key: readability-identifier-naming.NamespaceIgnoredRegexp
+    value: '^Gecko$'
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.StructCase
+    value: CamelCase
+  - key: readability-identifier-naming.EnumCase
+    value: CamelCase
+  - key: readability-identifier-naming.EnumConstantCase
+    value: CamelCase
+  - key: readability-identifier-naming.TypeAliasCase
+    value: CamelCase
+  - key: readability-identifier-naming.FunctionCase
+    value: CamelCase
+  - key: readability-identifier-naming.MethodCase
+    value: CamelCase
+  - key: readability-identifier-naming.VariableCase
+    value: camelBack
+  - key: readability-identifier-naming.ParameterCase
+    value: camelBack
+  - key: readability-identifier-naming.MemberCase
+    value: camelBack
+  - key: readability-identifier-naming.PrivateMemberSuffix
+    value: _
+  - key: readability-identifier-naming.ProtectedMemberSuffix
+    value: _
+  - key: readability-identifier-naming.GlobalConstantCase
+    value: CamelCase
+  - key: readability-identifier-naming.GlobalConstantPrefix
+    value: k
+  - key: readability-identifier-naming.ConstexprVariableCase
+    value: CamelCase
+  - key: readability-identifier-naming.ConstexprVariablePrefix
+    value: k

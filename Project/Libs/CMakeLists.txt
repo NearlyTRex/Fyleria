@@ -19,3 +19,10 @@ add_subdirectory(Cpp/WebView)
 
 # JavaScript
 add_subdirectory(JavaScript)
+
+# Code that uses them reaches their headers as system headers, so its own
+# warnings stay its own
+set_target_properties(
+    CJSMin Zlib Backward BetterEnums Boost Date FantasyName ImmutableString Json LRUCache MicroPather
+    ObjectThreadsafe PPKAssert SpdLog WebView
+    PROPERTIES SYSTEM TRUE)

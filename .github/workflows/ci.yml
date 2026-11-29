@@ -20,6 +20,24 @@ jobs:
     permissions:
       contents: read
 
+  gates:
+    name: Gates
+    uses: NearlyTRex/Workflows/.github/workflows/cpp-build.yml@8d2df6641034b3c12bcea6ff8c0f2054e314fd9d # v0.2.32
+    permissions:
+      contents: read
+    with:
+      runs-on: ubuntu-latest
+      # Its clang-tidy, clang-format, llvm-profdata and llvm-cov as well
+      llvm-version: "23"
+      submodules: "true"
+      # python3-venv for the virtualenv TestRex runs from
+      apt-packages: ninja-build binutils-dev libdw-dev libgtk-3-dev libwebkit2gtk-4.1-dev python3-venv
+      ccache: true
+      # Three build trees: coverage, the plain one tidy reads, and the sanitizers
+      ccache-max-size: 2G
+      # The tests at the coverage floor under TestRex, then clang-tidy, then the sanitizers
+      build-command: ./build.sh gates
+
   build:
     name: Build (${{ matrix.platform }}, ${{ matrix.mode }})
     uses: NearlyTRex/Workflows/.github/workflows/cpp-build.yml@8d2df6641034b3c12bcea6ff8c0f2054e314fd9d # v0.2.32
@@ -53,4 +71,4 @@ jobs:
       artifact: Fyleria-${{ matrix.platform }}-x86_64-${{ matrix.mode }}
       artifact-path: |
         Bin/FyleriaMain_${{ matrix.platform }}_x86_64_${{ matrix.mode }}*
-        Bin/FyleriaTest_${{ matrix.platform }}_x86_64_${{ matrix.mode }}*
+        Bin/FyleriaTest*_${{ matrix.platform }}_x86_64_${{ matrix.mode }}*

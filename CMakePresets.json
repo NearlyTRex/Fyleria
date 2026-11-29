@@ -29,6 +29,26 @@
       }
     },
     {
+      "name": "linux-coverage",
+      "inherits": "linux",
+      "displayName": "Linux coverage",
+      "description": "The linux preset instrumented for clang source-based coverage, with the coverage target",
+      "binaryDir": "${sourceDir}/Build/linux-coverage",
+      "cacheVariables": {
+        "FYLERIA_COVERAGE": "ON"
+      }
+    },
+    {
+      "name": "linux-asan",
+      "inherits": "linux",
+      "displayName": "Linux sanitizers",
+      "description": "The linux preset built with AddressSanitizer and UndefinedBehaviorSanitizer",
+      "binaryDir": "${sourceDir}/Build/linux-asan",
+      "cacheVariables": {
+        "FYLERIA_SANITIZE": "ON"
+      }
+    },
+    {
       "name": "windows",
       "displayName": "Windows",
       "description": "Ninja and MSVC, from a Visual Studio developer shell; ccache can cache it",
@@ -50,6 +70,8 @@
   "buildPresets": [
     { "name": "linux-debug", "configurePreset": "linux", "configuration": "Debug" },
     { "name": "linux-release", "configurePreset": "linux", "configuration": "Release" },
+    { "name": "linux-coverage", "configurePreset": "linux-coverage", "configuration": "Debug" },
+    { "name": "linux-asan", "configurePreset": "linux-asan", "configuration": "Debug" },
     { "name": "windows-debug", "configurePreset": "windows", "configuration": "Debug" },
     { "name": "windows-release", "configurePreset": "windows", "configuration": "Release" }
   ],
@@ -64,6 +86,12 @@
       "name": "linux-release",
       "configurePreset": "linux",
       "configuration": "Release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "linux-asan",
+      "configurePreset": "linux-asan",
+      "configuration": "Debug",
       "output": { "outputOnFailure": true }
     },
     {
