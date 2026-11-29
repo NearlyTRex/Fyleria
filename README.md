@@ -1,29 +1,57 @@
 # Fyleria
 
-This is the game engine for an upcoming RPG.
+The game engine for an upcoming RPG: a C++ core that runs the game, with its scenes written in
+HTML5, CSS and JavaScript and shown in a native web view, WebKitGTK on Linux and WebView2 on
+Windows.
 
 ## Badges
 
 [![CI](https://github.com/NearlyTRex/Fyleria/actions/workflows/ci.yml/badge.svg)](https://github.com/NearlyTRex/Fyleria/actions/workflows/ci.yml)
 [![Security](https://github.com/NearlyTRex/Fyleria/actions/workflows/security.yml/badge.svg)](https://github.com/NearlyTRex/Fyleria/actions/workflows/security.yml)
 [![Release](https://github.com/NearlyTRex/Fyleria/actions/workflows/release.yml/badge.svg)](https://github.com/NearlyTRex/Fyleria/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/NearlyTRex/Fyleria?sort=semver)](https://github.com/NearlyTRex/Fyleria/releases/latest)
+[![License: BSD 2-Clause](https://img.shields.io/badge/license-BSD%202--Clause-blue)](LICENSE)
+[![C++23](https://img.shields.io/badge/C%2B%2B-23-00599C?logo=cplusplus&logoColor=white)](#building)
+[![Platforms: Linux and Windows](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-informational)](#building)
+[![Last commit](https://img.shields.io/github/last-commit/NearlyTRex/Fyleria)](https://github.com/NearlyTRex/Fyleria/commits/main)
+[![Open issues](https://img.shields.io/github/issues/NearlyTRex/Fyleria)](https://github.com/NearlyTRex/Fyleria/issues)
 
 ## License
 
 The engine itself is released here under the BSD 2-Clause License.
 All other materials (such as game assets) are proprietary and confidential.
+The third party libraries keep their own licenses; copies are in `Licenses`.
+
+## Layout
+
+| Path | What it holds |
+|---|---|
+| `Project/Fyleria` | The engine: battle, characters, items, scenes, saves, and its unit tests |
+| `Project/Libs` | The third party libraries, each a git submodule under `orig` with a small CMake file beside it |
+| `Data` | What the programs load at run time: the config, the scenes' HTML, CSS and JavaScript, icons and trees |
+| `Bin` | Where the built programs land, next to `Data`, which they look for beside themselves |
+| `Build` | CMake's build trees, one per preset |
+| `Licenses` | The third party libraries' licenses |
 
 ## Building
 
-Fyleria builds with CMake 3.25 or newer. The third party libraries are git submodules, so clone
-with `--recurse-submodules`, or fetch them in an existing clone:
+Fyleria is C++23, and builds with CMake 3.25 or newer, Ninja, and LLVM's clang and libc++ on
+Linux or MSVC on Windows. The third party libraries are git submodules, so clone with
+`--recurse-submodules`, or fetch them in an existing clone:
 
 ```bash
 git submodule update --init
 ```
 
-Each preset configures, builds and runs the unit tests. The programs land in `Bin`, next to
-`Data`, named for the platform and configuration (`FyleriaMain_linux_x86_64_release`).
+Each workflow preset configures, builds and runs the unit tests. The programs land in `Bin`,
+named for the platform, architecture and configuration (`FyleriaMain_linux_x86_64_release`).
+
+| Preset | Compiler | Build tree |
+|---|---|---|
+| `linux-debug`, `linux-release` | LLVM 23's clang and libc++ | `Build/linux` |
+| `windows-debug`, `windows-release` | MSVC, from Visual Studio 2022 or newer | `Build/windows` |
+
+### Scripts
 
 `build.sh` and `run.sh` wrap the presets for everyday work, on Linux and from Git Bash on
 Windows. Both take Debug unless given `--release`; `./build.sh -h` and `./run.sh --usage` list
@@ -32,9 +60,13 @@ the rest:
 ```bash
 ./build.sh              # configure and build
 ./build.sh test         # and run the unit tests
+./build.sh --release    # the same, Release
 ./run.sh                # start FyleriaMain; further arguments go to it
 ./run.sh --test         # start FyleriaTest
 ```
+
+Every `build.sh` run configures from the preset first, so a change to the presets, such as a new
+compiler, always reaches the build.
 
 ### Linux
 
@@ -65,24 +97,67 @@ cmake --workflow --preset windows-release
 To work in Visual Studio, open the folder and pick a preset; it sets up MSVC itself. A
 `Build/windows` left from the older Visual Studio generator has to be deleted first.
 
+## Dependencies
+
+Each library in `Project/Libs` is a submodule pointing at a fork under
+[NearlyTRex](https://github.com/NearlyTRex), kept in step with its upstream. Where Fyleria needs a
+change of its own, it lives on the fork's `dev` branch, which `.gitmodules` names; the rest follow
+their upstream's default branch. Boost is a plain import of each release's source archive
+rather than a fork, as upstream's own repository is a tree of submodules.
+
+A plain `git pull` or `git checkout` leaves the submodules where they were, so after either, bring
+them to the commits the branch records:
+
+```bash
+git submodule update --init
+```
+
+Or have git do it every time, for this clone:
+
+```bash
+git config submodule.recurse true
+```
+
+## Continuous Integration
+
+The workflows build on [NearlyTRex/Workflows](https://github.com/NearlyTRex/Workflows):
+
+- **CI** lints the shell scripts, Markdown, JSON, YAML and workflows, then builds and tests the
+  Debug and Release presets on Linux and Windows, on every push to `main` and every pull
+  request. ccache keeps the compiles between
+  runs on both, so a build recompiles only what changed. Each build's programs are kept as an
+  artifact.
+- **Security** scans the history for leaked secrets, audits the workflows with zizmor, runs
+  CodeQL over the C++ and the workflows, and reviews the dependencies a pull request changes,
+  on every push and pull request and once a week.
+- **Release** tags and publishes the version in `VERSION`, with an archive of `Bin` and `Data` for
+  each platform and configuration, checksums and build provenance. To release, run **Prepare
+  Release** from the Actions tab, then merge the pull request it opens.
+
 ## Third Party Libraries
 
 The following libraries are used.
 
 **Library**|**Language**|**License**
 :-----:|:-----:|:-----:
-[JSMin](https://www.github.com/NearlyTrex/CJSMin)|C|[MIT](https://opensource.org/license/mit)
-[ZLib](https://www.github.com/NearlyTrex/Zlib)|C|[zlib](https://opensource.org/license/zlib)
-[Backward Cpp](https://www.github.com/NearlyTrex/Backward)|C++|[MIT](https://opensource.org/license/mit)
-[Better Enums](https://www.github.com/NearlyTrex/BetterEnums)|C++|[BSD 2-Clause](https://opensource.org/license/bsd-2-clause)
-[Boost](https://www.github.com/NearlyTrex/Boost)|C++|[Boost](https://opensource.org/license/bsl-1-0)
-[Date](https://www.github.com/NearlyTrex/Date)|C++|[MIT](https://opensource.org/license/mit)
-[Fantasy Name Generator](https://www.github.com/NearlyTrex/FantasyName)|C++|[Unlicense](https://opensource.org/license/unlicense)
-[C++ Immutable String](https://www.github.com/NearlyTrex/ImmutableString)|C++|[MIT](https://opensource.org/license/mit)
-[JSON for Modern C++](https://www.github.com/NearlyTrex/Json)|C++|[MIT](https://opensource.org/license/mit)
-[LRU Cache](https://www.github.com/NearlyTrex/LRUCache)|C++|[MIT](https://opensource.org/license/mit)
-[MicroPather](https://www.github.com/NearlyTrex/MicroPather)|C++|[zlib](https://opensource.org/license/zlib)
-[Object Threadsafe](https://www.github.com/NearlyTrex/ObjectThreadsafe)|C++|[Apache 2.0](https://opensource.org/license/apache-2-0)
-[SpdLog](https://www.github.com/NearlyTrex/SpdLog)|C++|[MIT](https://opensource.org/license/mit)
-[WebView](https://www.github.com/NearlyTrex/WebView)|C++|[MIT](https://opensource.org/license/mit)
-[WebKit](https://www.github.com/NearlyTrex/WebKit)|C++|[LGPL](https://opensource.org/license/lgpl-license-html) / [BSD 2-Clause](https://opensource.org/license/bsd-2-clause)
+[JSMin](https://github.com/NearlyTRex/CJSMin)|C|[MIT](https://opensource.org/license/mit)
+[ZLib](https://github.com/NearlyTRex/Zlib)|C|[zlib](https://opensource.org/license/zlib)
+[Backward Cpp](https://github.com/NearlyTRex/Backward)|C++|[MIT](https://opensource.org/license/mit)
+[Better Enums](https://github.com/NearlyTRex/BetterEnums)|C++|[BSD 2-Clause](https://opensource.org/license/bsd-2-clause)
+[Boost](https://github.com/NearlyTRex/Boost)|C++|[Boost](https://opensource.org/license/bsl-1-0)
+[Date](https://github.com/NearlyTRex/Date)|C++|[MIT](https://opensource.org/license/mit)
+[Fantasy Name Generator](https://github.com/NearlyTRex/FantasyName)|C++|[Unlicense](https://opensource.org/license/unlicense)
+[C++ Immutable String](https://github.com/NearlyTRex/ImmutableString)|C++|[MIT](https://opensource.org/license/mit)
+[JSON for Modern C++](https://github.com/NearlyTRex/Json)|C++|[MIT](https://opensource.org/license/mit)
+[LRU Cache](https://github.com/NearlyTRex/LRUCache)|C++|[MIT](https://opensource.org/license/mit)
+[MicroPather](https://github.com/NearlyTRex/MicroPather)|C++|[zlib](https://opensource.org/license/zlib)
+[Object Threadsafe](https://github.com/NearlyTRex/ObjectThreadsafe)|C++|[Apache 2.0](https://opensource.org/license/apache-2-0)
+[PPK Assert](https://github.com/NearlyTRex/PPKAssert)|C++|[WTFPL](http://www.wtfpl.net/about/)
+[SpdLog](https://github.com/NearlyTRex/SpdLog)|C++|[MIT](https://opensource.org/license/mit)
+[WebView](https://github.com/NearlyTRex/WebView)|C++|[MIT](https://opensource.org/license/mit)
+[WebView2 SDK](https://developer.microsoft.com/microsoft-edge/webview2/) (Windows, headers bundled with WebView)|C++|[BSD 3-Clause](https://opensource.org/license/bsd-3-clause)
+[WebKitGTK](https://webkitgtk.org) (Linux, the system's package)|C++|[LGPL](https://opensource.org/license/lgpl-license-html) / [BSD 2-Clause](https://opensource.org/license/bsd-2-clause)
+[Bootstrap](https://github.com/NearlyTRex/Bootstrap)|JavaScript|[MIT](https://opensource.org/license/mit)
+[jQuery](https://github.com/NearlyTRex/jQuery)|JavaScript|[MIT](https://opensource.org/license/mit)
+[jQuery Terminal](https://github.com/NearlyTRex/jQueryTerminal)|JavaScript|[MIT](https://opensource.org/license/mit)
+[Phaser](https://github.com/NearlyTRex/Phaser)|JavaScript|[MIT](https://opensource.org/license/mit)
