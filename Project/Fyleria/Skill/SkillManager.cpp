@@ -9,6 +9,8 @@
 #include "Character/Character.h"
 #include "Stat/StatChange.h"
 #include "Utility/FantasyName.h"
+#include "Utility/Types.h"
+#include "Utility/Macros.h"
 #include "Utility/Json.h"
 #include "Application/Application.h"
 

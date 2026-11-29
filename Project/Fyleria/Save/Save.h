@@ -9,6 +9,7 @@
 // Internal includes
 #include "Character/Character.h"
 #include "CharacterParty/CharacterParty.h"
+#include "Utility/Types.h"
 #include "Utility/Json.h"
 #include "Utility/Macros.h"
 #include "Utility/Enum.h"

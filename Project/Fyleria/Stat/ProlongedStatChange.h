@@ -8,6 +8,8 @@
 
 // Internal includes
 #include "Stat/StatChangeEntry.h"
+#include "Utility/Types.h"
+#include "Utility/Macros.h"
 #include "Utility/Json.h"
 
 namespace Gecko

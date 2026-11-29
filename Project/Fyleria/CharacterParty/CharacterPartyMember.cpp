@@ -9,7 +9,7 @@
 #include "Character/CharacterTypes.h"
 #include "Application/Application.h"
 #include "Utility/JsonMacros.h"
-#include "Utility/Templates.h"
+#include "Utility/Algorithms.h"
 
 namespace Gecko
 {

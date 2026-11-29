@@ -9,6 +9,7 @@
 // Internal includes
 #include "CharacterAction/CharacterActionResult.h"
 #include "Utility/Macros.h"
+#include "Utility/Types.h"
 #include "Utility/Json.h"
 
 namespace Gecko

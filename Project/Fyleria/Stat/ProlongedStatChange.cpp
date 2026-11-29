@@ -21,7 +21,7 @@ ProlongedStatChange::ProlongedStatChange(const Json& jsonData)
 
 ProlongedStatChange::ProlongedStatChange(const String& jsonString)
 {
-    from_json(JsonParse(jsonString), *this);
+    from_json(Json::parse(jsonString), *this);
 }
 
 ProlongedStatChange::~ProlongedStatChange()

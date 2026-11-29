@@ -1,7 +1,6 @@
-# The engine's modules are held to these checks as each is brought up to the
-# standard; until then only the tests and the modules listed in
-# FYLERIA_TIDY_PATHS (cmake/FyleriaTidy.cmake) are checked, and the engine's
-# headers are read as system headers. Each check turned off says why:
+# The checks the tests and the engine are held to. Which files they run over,
+# and which headers they report in, is FYLERIA_MODERNISED in
+# cmake/FyleriaModernised.cmake. Each check turned off says why:
 # swappable-parameter warnings fire on every pair of ids or counts, trailing
 # return types are a style the code doesn't use, short names such as i and x
 # are fine in a small scope, tests compare against literal expected values,
@@ -31,7 +30,6 @@ Checks: >
   -readability-magic-numbers,
   -readability-trailing-comma,
 WarningsAsErrors: '*'
-HeaderFilterRegex: '/Tests/(support|mocks)/|/Project/Fyleria/Utility/(Converters|Errors|FantasyName|Logging|Random|Time)\.h$'
 FormatStyle: file
 CheckOptions:
   - key: readability-function-cognitive-complexity.Threshold
@@ -46,7 +44,7 @@ CheckOptions:
   # constants with a k
   - key: readability-identifier-naming.NamespaceCase
     value: lower_case
-  # The engine's namespace until its modules move to fyleria
+  # legacy: the engine's namespace, Gecko, until its modules move to fyleria
   - key: readability-identifier-naming.NamespaceIgnoredRegexp
     value: '^Gecko$'
   - key: readability-identifier-naming.ClassCase

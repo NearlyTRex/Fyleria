@@ -8,6 +8,7 @@
 
 // Internal includes
 #include "Utility/Types.h"
+#include "Utility/Macros.h"
 #include "Utility/Json.h"
 #include "Utility/ImmutableString.h"
 

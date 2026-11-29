@@ -57,14 +57,14 @@ named for the platform, architecture and configuration (`FyleriaMain_linux_x86_6
 ### Scripts
 
 `build.sh` and `run.sh` wrap the presets for everyday work, on Linux and from Git Bash on
-Windows. Both take Debug unless given `--release`; `./build.sh -h` and `./run.sh --usage` list
-the rest:
+Windows. Both take Debug unless given `--release`; `./build.sh -h`, `./run.sh --usage` and
+`./gates.sh -h` list the rest:
 
 ```bash
 ./build.sh              # configure and build
 ./build.sh test         # and run the unit tests
 ./build.sh --release    # the same, Release
-./build.sh gates        # every check a change must pass (Linux)
+./gates.sh              # every check a change must pass (Linux)
 ./run.sh                # start FyleriaMain; further arguments go to it
 ./run.sh --test Character --gtest_filter='CharacterManagerTest.*'   # one module's tests
 ```
@@ -80,18 +80,19 @@ is tested by `Tests/unit/Project/Fyleria/Character/CharacterManager.test.cpp`, a
 tests build into a program of their own, `FyleriaTestCharacter`, whose tests ctest runs one by one.
 They build with warnings as errors.
 
-`./build.sh gates` runs, in turn, and stops at the first that fails:
+`./gates.sh` runs, in turn, and stops at the first that fails:
 
 - **coverage**: the tests on the `linux-coverage` preset, exported as an lcov tracefile, then
   [TestRex](https://github.com/NearlyTRex/TestRex) over them. TestRex holds the tests to its rules,
   checks them and the test support with clang-format, and fails below the coverage floor in
-  `build.sh`, which rises as each module is brought up to the standard. It runs from `Build/venv`,
+  `gates.sh`, which rises as each module is brought up to the standard. It runs from `Build/venv`,
   made from the hash-locked `requirements-dev.txt`.
 - **tidy**: clang-tidy, with the checks in `.clang-tidy`, over the tests and the modules listed in
-  `cmake/FyleriaTidy.cmake`.
+  `cmake/FyleriaModernised.cmake`.
 - **asan**: the tests on the `linux-asan` preset.
 
-`./build.sh gates tidy asan` runs only the ones named. They need LLVM 23's clang-tidy,
+`./gates.sh tidy asan` runs only the ones named. They run at low priority, compiles and tests on
+at most half the cores and clang-tidy on at most 6, unless `--jobs N` says otherwise. They need LLVM 23's clang-tidy,
 clang-format, llvm-profdata and llvm-cov, and `python3-venv`.
 
 ### Linux

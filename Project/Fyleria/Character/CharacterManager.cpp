@@ -6,7 +6,7 @@
 // Internal includes
 #include "Character/CharacterTypes.h"
 #include "Utility/Errors.h"
-#include "Utility/Templates.h"
+#include "Utility/Random.h"
 #include "Application/Application.h"
 
 namespace Gecko

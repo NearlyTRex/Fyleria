@@ -8,7 +8,7 @@
 #include "Character/CharacterTypes.h"
 #include "Item/ItemTypes.h"
 #include "Utility/JsonMacros.h"
-#include "Utility/Templates.h"
+#include "Utility/Algorithms.h"
 
 namespace Gecko
 {
@@ -24,7 +24,7 @@ CharacterPartyItem::CharacterPartyItem(const Json& jsonData)
 
 Bool CharacterPartyItem::DoesMatchSlot(const String& sSlot) const
 {
-    return DoesVectorIntersectElement<String>(GetApplicableEquipmentSlots(), sSlot);
+    return std::ranges::contains(GetApplicableEquipmentSlots(), sSlot);
 }
 
 Bool CharacterPartyItem::CanAddAmount(UInt uAmount) const

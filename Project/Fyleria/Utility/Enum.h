@@ -11,7 +11,7 @@
 
 // Internal includes
 #include "Utility/Types.h"
-#include "Utility/Templates.h"
+#include "Utility/Algorithms.h"
 
 // External defines
 #define MAKE_ENUM BETTER_ENUM

@@ -26,7 +26,7 @@ Character::Character(const Json& jsonData)
 
 Character::Character(const String& jsonString)
 {
-    from_json(JsonParse(jsonString), *this);
+    from_json(Json::parse(jsonString), *this);
 }
 
 void Character::Clear()

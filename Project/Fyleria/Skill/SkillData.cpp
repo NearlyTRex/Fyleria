@@ -6,7 +6,7 @@
 // Internal includes
 #include "Skill/SkillData.h"
 #include "CharacterAction/CharacterAction.h"
-#include "Utility/Templates.h"
+#include "Utility/Algorithms.h"
 #include "Utility/JsonMacros.h"
 #include "Application/Application.h"
 

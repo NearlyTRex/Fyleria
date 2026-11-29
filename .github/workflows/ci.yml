@@ -36,7 +36,7 @@ jobs:
       # Three build trees: coverage, the plain one tidy reads, and the sanitizers
       ccache-max-size: 2G
       # The tests at the coverage floor under TestRex, then clang-tidy, then the sanitizers
-      build-command: ./build.sh gates
+      build-command: ./gates.sh
 
   build:
     name: Build (${{ matrix.platform }}, ${{ matrix.mode }})

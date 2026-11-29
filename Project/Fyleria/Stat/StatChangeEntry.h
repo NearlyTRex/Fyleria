@@ -9,6 +9,7 @@
 // Internal includes
 #include "Utility/Macros.h"
 #include "Utility/Enum.h"
+#include "Utility/Types.h"
 #include "Utility/Json.h"
 
 namespace Gecko

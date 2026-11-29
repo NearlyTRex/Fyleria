@@ -10,7 +10,7 @@
 #include "Application/Application.h"
 #include "Utility/FantasyName.h"
 #include "Utility/JsonMacros.h"
-#include "Utility/Templates.h"
+#include "Utility/Random.h"
 
 namespace Gecko
 {
@@ -26,7 +26,7 @@ CharacterGenerator::CharacterGenerator(const Json& jsonData)
 
 CharacterGenerator::CharacterGenerator(const String& jsonString)
 {
-    from_json(JsonParse(jsonString), *this);
+    from_json(Json::parse(jsonString), *this);
 }
 
 CharacterGenerator::~CharacterGenerator()

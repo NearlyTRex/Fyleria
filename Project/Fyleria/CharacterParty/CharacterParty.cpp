@@ -12,7 +12,11 @@
 #include "Utility/Errors.h"
 #include "Utility/Converters.h"
 #include "Utility/JsonMacros.h"
-#include "Utility/Templates.h"
+#include "Utility/Algorithms.h"
+#include "Utility/Random.h"
+
+// External includes
+#include <spdlog/fmt/ranges.h>
 
 namespace Gecko
 {
@@ -28,7 +32,7 @@ CharacterParty::CharacterParty(const Json& jsonData)
 
 CharacterParty::CharacterParty(const String& jsonString)
 {
-    from_json(JsonParse(jsonString), *this);
+    from_json(Json::parse(jsonString), *this);
 }
 
 void CharacterParty::RegenerateAllCharacterData()
@@ -328,9 +332,9 @@ Bool CharacterParty::AddRandomItems(
     // Notify user
     LogInfo(
         "Trying to add random items to party '{}' "
-        "(vTreeTypes = '{}', iNumRandomItems = {}, iAmountStart = {}, iAmountEnd = {})",
+        "(vTreeTypes = '[{}]', iNumRandomItems = {}, iAmountStart = {}, iAmountEnd = {})",
         GetPartyID().c_str(),
-        ConcatStringVector(vTreeTypes).c_str(),
+        fmt::join(vTreeTypes, ", "),
         iNumRandomItems,
         iAmountStart,
         iAmountEnd);

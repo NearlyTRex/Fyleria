@@ -10,7 +10,7 @@
 #include "Application/Application.h"
 #include "Skill/SkillTypes.h"
 #include "Utility/Errors.h"
-#include "Utility/Templates.h"
+#include "Utility/Algorithms.h"
 #include "Utility/JsonMacros.h"
 
 namespace Gecko
@@ -213,11 +213,11 @@ Bool StatChange::DoesMeetItemEquippedRequirements(
     // Change requires specific equipped items
     else if(!vChangeRequiredItemEquippedTypesOR.empty())
     {
-        return DoesVectorIntersectOR<String>(vEquippedItemTypes, vChangeRequiredItemEquippedTypesOR);
+        return ContainsAny<String>(vEquippedItemTypes, vChangeRequiredItemEquippedTypesOR);
     }
     else if(!vChangeRequiredItemEquippedTypesAND.empty())
     {
-        return DoesVectorIntersectAND<String>(vEquippedItemTypes, vChangeRequiredItemEquippedTypesAND);
+        return ContainsAll<String>(vEquippedItemTypes, vChangeRequiredItemEquippedTypesAND);
     }
     return false;
 }
@@ -237,11 +237,11 @@ Bool StatChange::DoesMeetItemUsedRequirements(const StringArray& vActionItemType
     // The item type being used by the action matches the change requirement
     if(!vChangeRequiredItemsUsedOR.empty() && !vActionItemTypes.front().empty())
     {
-        return DoesVectorIntersectOR<String>(vActionItemTypes, vChangeRequiredItemsUsedOR);
+        return ContainsAny<String>(vActionItemTypes, vChangeRequiredItemsUsedOR);
     }
     else if(!vChangeRequiredItemsUsedAND.empty() && !vActionItemTypes.front().empty())
     {
-        return DoesVectorIntersectAND<String>(vActionItemTypes, vChangeRequiredItemsUsedAND);
+        return ContainsAll<String>(vActionItemTypes, vChangeRequiredItemsUsedAND);
     }
     return false;
 }
@@ -255,11 +255,11 @@ Bool StatChange::DoesMeetAttackRequirements(const StringArray& vActionTypes) con
     // Our character is sending action, and the action's types match the required attack types
     if(!vActionTypes.empty() && !vChangeRequiredAttackTypesOR.empty())
     {
-        return DoesVectorIntersectOR<String>(vActionTypes, vChangeRequiredAttackTypesOR);
+        return ContainsAny<String>(vActionTypes, vChangeRequiredAttackTypesOR);
     }
     else if(!vActionTypes.empty() && !vChangeRequiredAttackTypesAND.empty())
     {
-        return DoesVectorIntersectAND<String>(vActionTypes, vChangeRequiredAttackTypesAND);
+        return ContainsAll<String>(vActionTypes, vChangeRequiredAttackTypesAND);
     }
     return false;
 }
@@ -279,11 +279,11 @@ Bool StatChange::DoesMeetAttackRequirements(const StringArray& vActionTypes, con
     // Our character is sending action, and the action's previous types match the required previous attack types
     if(!vPreviousActionTypes.empty() && !vChangeRequiredPreviousAttackTypesOR.empty())
     {
-        return DoesVectorIntersectOR<String>(vPreviousActionTypes, vChangeRequiredPreviousAttackTypesOR);
+        return ContainsAny<String>(vPreviousActionTypes, vChangeRequiredPreviousAttackTypesOR);
     }
     else if(!vPreviousActionTypes.empty() && !vChangeRequiredPreviousAttackTypesAND.empty())
     {
-        return DoesVectorIntersectAND<String>(vPreviousActionTypes, vChangeRequiredPreviousAttackTypesAND);
+        return ContainsAll<String>(vPreviousActionTypes, vChangeRequiredPreviousAttackTypesAND);
     }
     return false;
 }
@@ -297,11 +297,11 @@ Bool StatChange::DoesMeetDefendRequirements(const StringArray& vActionTypes) con
     // Our character is receiving action, and the action's types match the required defend types
     if(!vActionTypes.empty() && !vChangeRequiredDefendTypesOR.empty())
     {
-        return DoesVectorIntersectOR<String>(vActionTypes, vChangeRequiredDefendTypesOR);
+        return ContainsAny<String>(vActionTypes, vChangeRequiredDefendTypesOR);
     }
     else if(!vActionTypes.empty() && !vChangeRequiredDefendTypesAND.empty())
     {
-        return DoesVectorIntersectAND<String>(vActionTypes, vChangeRequiredDefendTypesAND);
+        return ContainsAll<String>(vActionTypes, vChangeRequiredDefendTypesAND);
     }
     return false;
 }
@@ -321,11 +321,11 @@ Bool StatChange::DoesMeetDefendRequirements(const StringArray& vActionTypes, con
     // Our character is receiving action, and the action's previous types match the required previous defend types
     if(!vPreviousActionTypes.empty() && !vChangeRequiredPreviousDefendTypesOR.empty())
     {
-        return DoesVectorIntersectOR<String>(vPreviousActionTypes, vChangeRequiredPreviousDefendTypesOR);
+        return ContainsAny<String>(vPreviousActionTypes, vChangeRequiredPreviousDefendTypesOR);
     }
     else if(!vPreviousActionTypes.empty() && !vChangeRequiredPreviousDefendTypesAND.empty())
     {
-        return DoesVectorIntersectAND<String>(vPreviousActionTypes, vChangeRequiredPreviousDefendTypesAND);
+        return ContainsAll<String>(vPreviousActionTypes, vChangeRequiredPreviousDefendTypesAND);
     }
     return false;
 }
@@ -354,7 +354,7 @@ Bool StatChange::DoesMeetActiveRequirements(
 
     // Find out target information for action
     Bool bSelfIsActionSender = (sCharacterTargetType == action.GetSourceTargetType());
-    Bool bSelfIsActionRecipient = DoesVectorIntersectElement<String>(action.GetAllDestinationTargetTypes(), sCharacterTargetType);
+    Bool bSelfIsActionRecipient = std::ranges::contains(action.GetAllDestinationTargetTypes(), sCharacterTargetType);
 
     // Check change requirements
     // Only check attack/defend if they are the attacker/defender referenced by the action

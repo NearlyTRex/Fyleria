@@ -131,7 +131,7 @@ Bool ReadJsonFile(const String& sPath, Json& jsonData, const String& sFileRoot /
     }
 
     // Parse as json
-    jsonData = JsonParse(sJsonString);
+    jsonData = Json::parse(sJsonString);
     return true;
 }
 
@@ -158,7 +158,7 @@ Bool ReadCBORFile(const String& sPath, Json& jsonData, const String& sFileRoot /
     }
 
     // Parse as json
-    jsonData = JsonFromCBOR(vBytes);
+    jsonData = Json::from_cbor(vBytes);
     return true;
 }
 
@@ -185,7 +185,7 @@ Bool ReadMsgPackFile(const String& sPath, Json& jsonData, const String& sFileRoo
     }
 
     // Parse as json
-    jsonData = JsonFromMsgPack(vBytes);
+    jsonData = Json::from_msgpack(vBytes);
     return true;
 }
 
@@ -245,7 +245,7 @@ Bool WriteCBORFile(const String& sPath, const Json& jsonData, const String& sFil
 
     // Write cbor file
     FixedUnsigned8Array vFileBytes = vBinaryMarkersCBR;
-    FixedUnsigned8Array vJsonBytes = JsonToCBOR(jsonData);
+    FixedUnsigned8Array vJsonBytes = Json::to_cbor(jsonData);
     vFileBytes.insert(vFileBytes.end(), vJsonBytes.begin(), vJsonBytes.end());
     return GetManagers()->GetFileManager()->WriteByteArrayToFile(sFullPath, vFileBytes);
 }
@@ -261,7 +261,7 @@ Bool WriteMsgPackFile(const String& sPath, const Json& jsonData, const String& s
 
     // Write msg pack file
     FixedUnsigned8Array vFileBytes = vBinaryMarkersMSG;
-    FixedUnsigned8Array vJsonBytes = JsonToMsgPack(jsonData);
+    FixedUnsigned8Array vJsonBytes = Json::to_msgpack(jsonData);
     vFileBytes.insert(vFileBytes.end(), vJsonBytes.begin(), vJsonBytes.end());
     return GetManagers()->GetFileManager()->WriteByteArrayToFile(sFullPath, vFileBytes);
 }

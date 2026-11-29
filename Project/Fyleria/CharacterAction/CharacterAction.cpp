@@ -23,7 +23,7 @@ CharacterAction::CharacterAction(const Json& jsonData)
 
 CharacterAction::CharacterAction(const String& jsonString)
 {
-    from_json(JsonParse(jsonString), *this);
+    from_json(Json::parse(jsonString), *this);
 }
 
 CharacterAction::~CharacterAction()

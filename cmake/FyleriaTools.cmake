@@ -18,8 +18,8 @@ if(FYLERIA_COVERAGE)
     find_program(FYLERIA_LLVM_PROFDATA NAMES llvm-profdata-${FYLERIA_LLVM_MAJOR} llvm-profdata
                  HINTS "${FYLERIA_LLVM_BIN}" REQUIRED)
     find_program(FYLERIA_LLVM_COV NAMES llvm-cov-${FYLERIA_LLVM_MAJOR} llvm-cov HINTS "${FYLERIA_LLVM_BIN}" REQUIRED)
-    # The tests reach the engine's headers as system headers (Tests/CMakeLists.txt), and clang
-    # leaves code in system headers out of its coverage unless told otherwise
+    # legacy: clang leaves code in system headers out of its coverage unless told otherwise,
+    #   and the tests reach the engine's headers as system headers (Project/Fyleria/CMakeLists.txt)
     target_compile_options(FyleriaInstrumentation INTERFACE
         -fprofile-instr-generate -fcoverage-mapping "SHELL:-mllvm -system-headers-coverage")
     target_link_options(FyleriaInstrumentation INTERFACE -fprofile-instr-generate)

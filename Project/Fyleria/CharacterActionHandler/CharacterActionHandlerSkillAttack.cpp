@@ -7,7 +7,7 @@
 #include "CharacterActionHandler/CharacterActionHandlerSkillAttack.h"
 #include "Battle/BattleEvents.h"
 #include "Skill/SkillConstants.h"
-#include "Utility/Templates.h"
+#include "Utility/Random.h"
 #include "Application/Application.h"
 
 namespace Gecko
