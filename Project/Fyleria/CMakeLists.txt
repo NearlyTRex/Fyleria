@@ -15,7 +15,7 @@ configure_file("${PROJECT_SOURCE_DIR}/cmake/Version.cpp.in" "${FYLERIA_GENERATED
 
 # Settings shared by the library and the programs
 add_library(FyleriaOptions INTERFACE)
-target_compile_features(FyleriaOptions INTERFACE cxx_std_17)
+target_compile_features(FyleriaOptions INTERFACE cxx_std_23)
 target_compile_definitions(FyleriaOptions INTERFACE $<IF:$<CONFIG:Debug>,DEBUG,NDEBUG>)
 if(MSVC)
     target_compile_options(FyleriaOptions INTERFACE /bigobj)

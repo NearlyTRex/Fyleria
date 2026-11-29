@@ -24,6 +24,7 @@
 [submodule "Project/Libs/Cpp/ImmutableString/orig"]
 	path = Project/Libs/Cpp/ImmutableString/orig
 	url = https://github.com/NearlyTRex/ImmutableString
+	branch = dev
 [submodule "Project/Libs/Cpp/Json/orig"]
 	path = Project/Libs/Cpp/Json/orig
 	url = https://github.com/NearlyTRex/Json
@@ -37,6 +38,7 @@
 [submodule "Project/Libs/Cpp/ObjectThreadsafe/orig"]
 	path = Project/Libs/Cpp/ObjectThreadsafe/orig
 	url = https://github.com/NearlyTRex/ObjectThreadsafe
+	branch = dev
 [submodule "Project/Libs/Cpp/SpdLog/orig"]
 	path = Project/Libs/Cpp/SpdLog/orig
 	url = https://github.com/NearlyTRex/SpdLog

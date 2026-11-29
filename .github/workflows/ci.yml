@@ -16,13 +16,13 @@ concurrency:
 jobs:
   lint:
     name: Lint
-    uses: NearlyTRex/Workflows/.github/workflows/lint.yml@a312ddd3b1f067963e825ffbab2cae8f82f6dcb1 # v0.2.29
+    uses: NearlyTRex/Workflows/.github/workflows/lint.yml@8d2df6641034b3c12bcea6ff8c0f2054e314fd9d # v0.2.32
     permissions:
       contents: read
 
   build:
     name: Build (${{ matrix.platform }}, ${{ matrix.mode }})
-    uses: NearlyTRex/Workflows/.github/workflows/cpp-build.yml@a312ddd3b1f067963e825ffbab2cae8f82f6dcb1 # v0.2.29
+    uses: NearlyTRex/Workflows/.github/workflows/cpp-build.yml@8d2df6641034b3c12bcea6ff8c0f2054e314fd9d # v0.2.32
     permissions:
       contents: read
     strategy:
@@ -37,10 +37,17 @@ jobs:
             platform: windows
     with:
       runs-on: ${{ matrix.os }}
+      # The windows preset builds with Ninja, so MSVC has to be on PATH.
+      msvc: ${{ matrix.os == 'windows-latest' }}
+      # The LLVM release the linux preset names: its clang and libc++. Not on
+      # Windows, where it would put clang-cl ahead of MSVC.
+      llvm-version: ${{ matrix.os == 'ubuntu-latest' && '23' || '' }}
       submodules: "true"
       # Skipped on Windows by the library.
       apt-packages: ninja-build binutils-dev libdw-dev libgtk-3-dev libwebkit2gtk-4.1-dev
-      ccache: ${{ matrix.os == 'ubuntu-latest' }}
+      ccache: true
+      # MSVC's Debug objects carry their debug info, so they need more room.
+      ccache-max-size: 1G
       # Configures, builds and runs the tests.
       build-command: cmake --workflow --preset ${{ matrix.platform }}-${{ matrix.mode }}
       artifact: Fyleria-${{ matrix.platform }}-x86_64-${{ matrix.mode }}
