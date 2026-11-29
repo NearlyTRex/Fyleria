@@ -25,13 +25,26 @@ git submodule update --init
 Each preset configures, builds and runs the unit tests. The programs land in `Bin`, next to
 `Data`, named for the platform and configuration (`FyleriaMain_linux_x86_64_release`).
 
-### Linux
-
-Needs Ninja, a C++17 compiler, and the GTK, WebKitGTK and libdw development packages. On
-Ubuntu:
+`build.sh` and `run.sh` wrap the presets for everyday work, on Linux and from Git Bash on
+Windows. Both take Debug unless given `--release`; `./build.sh -h` and `./run.sh --usage` list
+the rest:
 
 ```bash
-sudo apt install cmake ninja-build g++ pkg-config binutils-dev libdw-dev libgtk-3-dev libwebkit2gtk-4.1-dev
+./build.sh              # configure and build
+./build.sh test         # and run the unit tests
+./run.sh                # start FyleriaMain; further arguments go to it
+./run.sh --test         # start FyleriaTest
+```
+
+### Linux
+
+Needs Ninja, LLVM 23's clang and libc++ (`clang-23` and `libc++-23-dev`, from
+[apt.llvm.org](https://apt.llvm.org); JoyBox's `llvm` bootstrap component installs them), and the
+GTK, WebKitGTK and libdw development packages. The release is `FYLERIA_LLVM_VERSION` in
+`CMakePresets.json`. On Ubuntu:
+
+```bash
+sudo apt install cmake ninja-build pkg-config binutils-dev libdw-dev libgtk-3-dev libwebkit2gtk-4.1-dev
 ```
 
 ```bash
@@ -41,16 +54,16 @@ cmake --workflow --preset linux-release
 
 ### Windows
 
-Needs Visual Studio 2022 or newer with the C++ workload; CMake picks the newest one
-installed. From any shell:
+Needs Visual Studio 2022 or newer with the C++ workload. The presets build with Ninja and
+MSVC, as CI does, so run them from a Developer PowerShell or Developer Command Prompt for VS:
 
 ```bash
 cmake --workflow --preset windows-debug
 cmake --workflow --preset windows-release
 ```
 
-To work in Visual Studio, open the generated solution in `Build/windows`, or open the folder
-and pick a preset.
+To work in Visual Studio, open the folder and pick a preset; it sets up MSVC itself. A
+`Build/windows` left from the older Visual Studio generator has to be deleted first.
 
 ## Third Party Libraries
 

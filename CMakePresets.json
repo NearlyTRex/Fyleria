@@ -9,8 +9,19 @@
     {
       "name": "linux",
       "displayName": "Linux",
+      "description": "Ninja with LLVM's clang and libc++, from apt.llvm.org; ccache can cache it",
       "generator": "Ninja Multi-Config",
       "binaryDir": "${sourceDir}/Build/linux",
+      "environment": {
+        "FYLERIA_LLVM_VERSION": "23"
+      },
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-$env{FYLERIA_LLVM_VERSION}",
+        "CMAKE_CXX_COMPILER": "clang++-$env{FYLERIA_LLVM_VERSION}",
+        "CMAKE_CXX_FLAGS": "-stdlib=libc++",
+        "CMAKE_EXE_LINKER_FLAGS": "-stdlib=libc++",
+        "CMAKE_SHARED_LINKER_FLAGS": "-stdlib=libc++"
+      },
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -20,8 +31,15 @@
     {
       "name": "windows",
       "displayName": "Windows",
-      "architecture": "x64",
+      "description": "Ninja and MSVC, from a Visual Studio developer shell; ccache can cache it",
+      "generator": "Ninja Multi-Config",
+      "architecture": { "value": "x64", "strategy": "external" },
       "binaryDir": "${sourceDir}/Build/windows",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "cl",
+        "CMAKE_CXX_COMPILER": "cl",
+        "CMAKE_MSVC_DEBUG_INFORMATION_FORMAT": "$<$<CONFIG:Debug>:Embedded>"
+      },
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
