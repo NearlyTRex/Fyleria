@@ -5,8 +5,9 @@
 # swappable-parameter warnings fire on every pair of ids or counts, trailing
 # return types are a style the code doesn't use, short names such as i and x
 # are fine in a small scope, tests compare against literal expected values,
-# and the include cleaner can't see through the umbrella headers of Boost and
-# the other third-party libraries.
+# the include cleaner can't see through the umbrella headers of Boost and the
+# other third-party libraries, and a trailing comma makes clang-format put each
+# element of a list on its own line.
 Checks: >
   -*,
   bugprone-*,
@@ -28,8 +29,9 @@ Checks: >
   readability-*,
   -readability-identifier-length,
   -readability-magic-numbers,
+  -readability-trailing-comma,
 WarningsAsErrors: '*'
-HeaderFilterRegex: '/Tests/(support|mocks)/|/Project/Fyleria/Utility/(Converters|FantasyName|Random|Time)\.h$'
+HeaderFilterRegex: '/Tests/(support|mocks)/|/Project/Fyleria/Utility/(Converters|Errors|FantasyName|Logging|Random|Time)\.h$'
 FormatStyle: file
 CheckOptions:
   - key: readability-function-cognitive-complexity.Threshold

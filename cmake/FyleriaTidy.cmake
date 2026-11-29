@@ -6,7 +6,9 @@
 set(FYLERIA_TIDY_PATHS
     Tests/
     Project/Fyleria/Utility/Converters.cpp
+    Project/Fyleria/Utility/Errors.cpp
     Project/Fyleria/Utility/FantasyName.cpp
+    Project/Fyleria/Utility/Logging.cpp
     Project/Fyleria/Utility/Random.cpp
     Project/Fyleria/Utility/Time.cpp)
 

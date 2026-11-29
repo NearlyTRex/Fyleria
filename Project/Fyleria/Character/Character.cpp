@@ -93,7 +93,7 @@ void Character::RegenerateSpecificCharacterData(const IntUnorderedSet& tOptions)
     // Display the new data
 #ifdef DEBUG
     Json jsonData = *this;
-    LOG_FORMAT_STATEMENT("Completed regenerating character data (CharacterID = '{}'):\n{}\n",
+    LogInfo("Completed regenerating character data (CharacterID = '{}'):\n{}\n",
         GetBasicData().GetCharacterID().c_str(),
         jsonData.dump(4).c_str());
 #endif

@@ -109,14 +109,14 @@ Bool CharacterParty::AddMember(const String& sCharacterID)
     // Check if party is full
     if(IsPartyFull())
     {
-        ERROR_FORMAT_STATEMENT("Party at ID '{}' is full", GetPartyID().c_str());
+        LogError("Party at ID '{}' is full", GetPartyID().c_str());
         return false;
     }
 
     // Check if member does not exist first
     if(IsMemberPresent(sCharacterID))
     {
-        ERROR_FORMAT_STATEMENT("Character at ID '{}' was already present in party", sCharacterID.c_str());
+        LogError("Character at ID '{}' was already present in party", sCharacterID.c_str());
         return false;
     }
 
@@ -137,7 +137,7 @@ Bool CharacterParty::RemoveMember(const String& sCharacterID)
     // Check if member exists first
     if(!IsMemberPresent(sCharacterID))
     {
-        ERROR_FORMAT_STATEMENT("Character at ID '{}' was not present in party", sCharacterID.c_str());
+        LogError("Character at ID '{}' was not present in party", sCharacterID.c_str());
         return false;
     }
 
@@ -156,14 +156,14 @@ Bool CharacterParty::MoveMember(const String& sCharacterID, const String& sChara
     // Check if member exists first
     if(!IsMemberPresent(sCharacterID))
     {
-        ERROR_FORMAT_STATEMENT("Character at ID '{}' was not present in party", sCharacterID.c_str());
+        LogError("Character at ID '{}' was not present in party", sCharacterID.c_str());
         return false;
     }
 
     // Check if new target type is available
     if(!IsTargetTypeAvailable(sCharacterTargetType))
     {
-        ERROR_FORMAT_STATEMENT("Target type '{}' is not available", sCharacterTargetType.c_str());
+        LogError("Target type '{}' is not available", sCharacterTargetType.c_str());
         return false;
     }
 
@@ -180,7 +180,7 @@ Bool CharacterParty::SwapMembers(const String& sFirstCharacterID, const String& 
     // Check if members exists first
     if(!IsMemberPresent(sFirstCharacterID) || !IsMemberPresent(sSecondCharacterID))
     {
-        ERROR_FORMAT_STATEMENT("Character at ID '{}' or ID '{}' was not present in party",
+        LogError("Character at ID '{}' or ID '{}' was not present in party",
             sFirstCharacterID.c_str(),
             sSecondCharacterID.c_str());
         return false;
@@ -243,7 +243,7 @@ const CharacterPartyMember& CharacterParty::GetMemberByTargetType(const String& 
             return member.second;
         }
     }
-    THROW_RUNTIME_ERROR("No character matching character target type '" + sCharacterTargetType + "' was found");
+    throw GeneralError("No character matching character target type '" + sCharacterTargetType + "' was found");
 }
 
 CharacterPartyMember& CharacterParty::GetMemberByID(const String& sCharacterID)
@@ -326,7 +326,7 @@ Bool CharacterParty::AddRandomItems(
     Int iAmountEnd)
 {
     // Notify user
-    LOG_FORMAT_STATEMENT(
+    LogInfo(
         "Trying to add random items to party '{}' "
         "(vTreeTypes = '{}', iNumRandomItems = {}, iAmountStart = {}, iAmountEnd = {})",
         GetPartyID().c_str(),
@@ -383,7 +383,7 @@ Bool CharacterParty::AddRandomItems(
                 Bool bSuccess = AddItemByTreeIndex(randomTreeIndex, uAmount);
                 if(bSuccess)
                 {
-                    LOG_FORMAT_STATEMENT("Added item '{}' to party '{}' by amount {}",
+                    LogInfo("Added item '{}' to party '{}' by amount {}",
                         randomTreeIndex.GetTreeBranchLeafType().c_str(),
                         GetPartyID().c_str(),
                         uAmount);
@@ -410,14 +410,14 @@ Bool CharacterParty::AddItemByTreeIndex(const TreeIndex& treeIndex, UInt uAmount
     // Check tree index
     if(treeIndex.empty())
     {
-        ERROR_STATEMENT("Received an empty tree index");
+        LogError("Received an empty tree index");
         return false;
     }
 
     // Check if it exists
     if(!GetManagers()->GetItemManager()->DoesItemDataExist(treeIndex))
     {
-        ERROR_FORMAT_STATEMENT("Tree index '{}' was not found", treeIndex.GetTreeBranchLeafType().c_str());
+        LogError("Tree index '{}' was not found", treeIndex.GetTreeBranchLeafType().c_str());
         return false;
     }
 
@@ -429,7 +429,7 @@ Bool CharacterParty::AddItemByTreeIndex(const TreeIndex& treeIndex, UInt uAmount
 #ifdef DEBUG
         Json jsonData = item;
         String sJsonString = jsonData.dump(4);
-        LOG_FORMAT_STATEMENT("Adding value of {} to existing item '{}' to party (PartyID = '{}'):\n{}",
+        LogInfo("Adding value of {} to existing item '{}' to party (PartyID = '{}'):\n{}",
             uAmount,
             sLeaf.c_str(),
             GetPartyID().c_str(),
@@ -450,7 +450,7 @@ Bool CharacterParty::AddItemByTreeIndex(const TreeIndex& treeIndex, UInt uAmount
 #ifdef DEBUG
         Json jsonData = newItem;
         String sJsonString = jsonData.dump(4);
-        LOG_FORMAT_STATEMENT("Adding new item '{}' to party (PartyID = '{}'):\n{}",
+        LogInfo("Adding new item '{}' to party (PartyID = '{}'):\n{}",
             sLeaf.c_str(),
             GetPartyID().c_str(),
             sJsonString.c_str());
@@ -471,14 +471,14 @@ Bool CharacterParty::RemoveItemByTreeIndex(const TreeIndex& treeIndex, UInt uAmo
     // Check tree index
     if(treeIndex.empty())
     {
-        ERROR_STATEMENT("Received an empty tree index");
+        LogError("Received an empty tree index");
         return false;
     }
 
     // Check item existence
     if(!GetManagers()->GetItemManager()->DoesItemDataExist(treeIndex))
     {
-        ERROR_FORMAT_STATEMENT("Tree index '{}' was not found", treeIndex.GetTreeBranchLeafType().c_str());
+        LogError("Tree index '{}' was not found", treeIndex.GetTreeBranchLeafType().c_str());
         return false;
     }
 
@@ -486,7 +486,7 @@ Bool CharacterParty::RemoveItemByTreeIndex(const TreeIndex& treeIndex, UInt uAmo
     String sLeaf = treeIndex.GetLeaf();
     if(GetItems().count(sLeaf) == 0)
     {
-        LOG_FORMAT_STATEMENT("Item '{}' could not be removed from party '{}' because it was not present",
+        LogInfo("Item '{}' could not be removed from party '{}' because it was not present",
             sLeaf.c_str(),
             GetPartyID().c_str());
         return false;
@@ -499,7 +499,7 @@ Bool CharacterParty::RemoveItemByTreeIndex(const TreeIndex& treeIndex, UInt uAmo
 #ifdef DEBUG
         Json jsonData = item;
         String sJsonString = jsonData.dump(4);
-        LOG_FORMAT_STATEMENT("Subtracting value of {} from existing item '{}' to party (PartyID = '{}'):\n{}",
+        LogInfo("Subtracting value of {} from existing item '{}' to party (PartyID = '{}'):\n{}",
             uAmount,
             sLeaf.c_str(),
             GetPartyID().c_str(),
@@ -541,7 +541,7 @@ TreeIndex CharacterParty::GetBestUnequippedItem(const String& sCharacterID, cons
 
     // Get shield count for this weapon set (if applicable)
     // We do this because we don't want to autofill more than one shield
-    LOG_FORMAT_STATEMENT("Looking for best unequipped item (matching slot '{}') for character '{}' in party '{}'",
+    LogInfo("Looking for best unequipped item (matching slot '{}') for character '{}' in party '{}'",
         sSlot.c_str(),
         sCharacterID.c_str(),
         GetPartyID().c_str());
@@ -588,7 +588,7 @@ TreeIndex CharacterParty::GetBestUnequippedItem(const String& sCharacterID, cons
 #if DEBUG
     if(!bestItem.empty())
     {
-        LOG_FORMAT_STATEMENT("Found item '{}'", bestItem.GetTreeBranchLeafType().c_str());
+        LogInfo("Found item '{}'", bestItem.GetTreeBranchLeafType().c_str());
     }
 #endif
     return bestItem;
@@ -603,14 +603,14 @@ Bool CharacterParty::EquipItem(const String& sCharacterID, const String& sLeaf, 
     // Check if the item can be equipped
     if(!item.DoesMatchSlot(sSlot))
     {
-        ERROR_FORMAT_STATEMENT("Item '{}' does not match slot '{}'",
+        LogError("Item '{}' does not match slot '{}'",
             sLeaf.c_str(),
             sSlot.c_str());
         return false;
     }
     if(!item.CanEquipAmount(1))
     {
-        ERROR_FORMAT_STATEMENT("Item '{}' cannot be equipped (Amount = {}, Equip Count = {})",
+        LogError("Item '{}' cannot be equipped (Amount = {}, Equip Count = {})",
             sLeaf.c_str(),
             item.GetItemAmount(),
             item.GetEquipCount());
@@ -618,7 +618,7 @@ Bool CharacterParty::EquipItem(const String& sCharacterID, const String& sLeaf, 
     }
     if(!member.CanAddEquippedItem(item.GetItemTreeIndex()))
     {
-        ERROR_FORMAT_STATEMENT("Member '{}' in party '{}' cannot equip item '{}'",
+        LogError("Member '{}' in party '{}' cannot equip item '{}'",
             sCharacterID.c_str(),
             GetPartyID().c_str(),
             sLeaf.c_str());
@@ -628,7 +628,7 @@ Bool CharacterParty::EquipItem(const String& sCharacterID, const String& sLeaf, 
     // Mark the item as being equipped
     if(!member.AddEquippedItem(item.GetItemTreeIndex(), sSlot) || !item.EquipAmount(1))
     {
-        ERROR_FORMAT_STATEMENT("Member '{}' in party '{}' was not able to equip item '{}' to slot '{}'",
+        LogError("Member '{}' in party '{}' was not able to equip item '{}' to slot '{}'",
             sCharacterID.c_str(),
             GetPartyID().c_str(),
             sLeaf.c_str(),
@@ -647,14 +647,14 @@ Bool CharacterParty::UnequipItem(const String& sCharacterID, const String& sLeaf
     // Check if the item can be unequipped
     if(!item.DoesMatchSlot(sSlot))
     {
-        ERROR_FORMAT_STATEMENT("Item '{}' does not match slot '{}'",
+        LogError("Item '{}' does not match slot '{}'",
             sLeaf.c_str(),
             sSlot.c_str());
         return false;
     }
     if(!item.CanUnequipAmount(1))
     {
-        ERROR_FORMAT_STATEMENT("Item '{}' cannot be unequipped (Amount = {}, Equip Count = {})",
+        LogError("Item '{}' cannot be unequipped (Amount = {}, Equip Count = {})",
             sLeaf.c_str(),
             item.GetItemAmount(),
             item.GetEquipCount());
@@ -662,7 +662,7 @@ Bool CharacterParty::UnequipItem(const String& sCharacterID, const String& sLeaf
     }
     if(!member.CanRemoveEquippedItem(item.GetItemTreeIndex()))
     {
-        ERROR_FORMAT_STATEMENT("Member '{}' in party '{}' cannot unequip item '{}'",
+        LogError("Member '{}' in party '{}' cannot unequip item '{}'",
             sCharacterID.c_str(),
             GetPartyID().c_str(),
             sLeaf.c_str());
@@ -672,7 +672,7 @@ Bool CharacterParty::UnequipItem(const String& sCharacterID, const String& sLeaf
     // Mark the item as being equipped
     if(!member.RemoveEquippedItem(item.GetItemTreeIndex(), sSlot) || !item.UnequipAmount(1))
     {
-        ERROR_FORMAT_STATEMENT("Member '{}' in party '{}' was not able to unequip item '{}' to slot '{}'",
+        LogError("Member '{}' in party '{}' was not able to unequip item '{}' to slot '{}'",
             sCharacterID.c_str(),
             GetPartyID().c_str(),
             sLeaf.c_str(),
@@ -770,7 +770,7 @@ String CharacterParty::GetDescription() const
 
 void CharacterParty::ResetPlayTime()
 {
-    LOG_FORMAT_STATEMENT("Resetting play time for party '{}'", GetPartyID().c_str());
+    LogInfo("Resetting play time for party '{}'", GetPartyID().c_str());
     SetCurrentPlayTime(0);
     SetLastTimePoint(STDGetCurrentTimePoint());
     SetPlayTimePaused(true);
@@ -778,7 +778,7 @@ void CharacterParty::ResetPlayTime()
 
 void CharacterParty::PausePlayTime()
 {
-    LOG_FORMAT_STATEMENT("Pausing play time for party '{}'", GetPartyID().c_str());
+    LogInfo("Pausing play time for party '{}'", GetPartyID().c_str());
     if (GetPlayTimePaused())
     {
         return;
@@ -791,7 +791,7 @@ void CharacterParty::PausePlayTime()
 
 void CharacterParty::ResumePlayTime()
 {
-    LOG_FORMAT_STATEMENT("Resuming play time for party '{}'", GetPartyID().c_str());
+    LogInfo("Resuming play time for party '{}'", GetPartyID().c_str());
     if (!GetPlayTimePaused())
     {
         return;

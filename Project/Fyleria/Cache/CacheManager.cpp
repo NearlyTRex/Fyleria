@@ -19,7 +19,7 @@ Bool CacheManager::CreateBasicCache(ULong uID, ULong uCapacity)
     // Check if cache exists
     if(DoesBasicCacheExist(uID))
     {
-        THROW_RUNTIME_ERROR("Cache '" + BoostLexicalCast<String>(uID) + "' was already registered");
+        throw GeneralError("Cache '" + BoostLexicalCast<String>(uID) + "' was already registered");
     }
 
     // Create a new cache
@@ -34,7 +34,7 @@ Bool CacheManager::CreateTimedCache(ULong uID, ULong uCapacity, Double fTimeToLi
     // Check if cache exists
     if(DoesTimedCacheExist(uID))
     {
-        THROW_RUNTIME_ERROR("Cache '" + BoostLexicalCast<String>(uID) + "' was already registered");
+        throw GeneralError("Cache '" + BoostLexicalCast<String>(uID) + "' was already registered");
     }
 
     // Create a new cache
@@ -49,7 +49,7 @@ Bool CacheManager::RemoveBasicCache(ULong uID)
     // Check if cache exists
     if(!DoesBasicCacheExist(uID))
     {
-        THROW_RUNTIME_ERROR("Cache '" + BoostLexicalCast<String>(uID) + "' was not found");
+        throw GeneralError("Cache '" + BoostLexicalCast<String>(uID) + "' was not found");
     }
 
     // Remove cache
@@ -62,7 +62,7 @@ Bool CacheManager::RemoveTimedCache(ULong uID)
     // Check if cache exists
     if(!DoesTimedCacheExist(uID))
     {
-        THROW_RUNTIME_ERROR("Cache '" + BoostLexicalCast<String>(uID) + "' was not found");
+        throw GeneralError("Cache '" + BoostLexicalCast<String>(uID) + "' was not found");
     }
 
     // Remove cache
@@ -92,7 +92,7 @@ const BasicCache& CacheManager::GetBasicCache(ULong uID) const
     {
         return iSearch->second;
     }
-    THROW_RUNTIME_ERROR("Invalid or unknown cache requested: " + BoostLexicalCast<String>(uID));
+    throw GeneralError("Invalid or unknown cache requested: " + BoostLexicalCast<String>(uID));
 }
 
 BasicCache& CacheManager::GetBasicCache(ULong uID)
@@ -109,7 +109,7 @@ const TimedCache& CacheManager::GetTimedCache(ULong uID) const
     {
         return iSearch->second;
     }
-    THROW_RUNTIME_ERROR("Invalid or unknown cache requested: " + BoostLexicalCast<String>(uID));
+    throw GeneralError("Invalid or unknown cache requested: " + BoostLexicalCast<String>(uID));
 }
 
 TimedCache& CacheManager::GetTimedCache(ULong uID)

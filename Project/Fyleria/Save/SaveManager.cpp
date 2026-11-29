@@ -21,7 +21,7 @@ void SaveManager::LoadSave(const Save& save)
     const String& sSlot = save.GetSlot();
     if(!IsValidSaveSlot(sSlot))
     {
-        THROW_RUNTIME_ERROR("Save slot '" + sSlot + "' was not valid");
+        throw GeneralError("Save slot '" + sSlot + "' was not valid");
     }
 
     // Load a save
@@ -33,7 +33,7 @@ void SaveManager::CreateSave(const String& sSlot)
     // Check if save exists
     if(DoesSaveExist(sSlot))
     {
-        THROW_RUNTIME_ERROR("Save slot '" + sSlot + "' was already registered");
+        throw GeneralError("Save slot '" + sSlot + "' was already registered");
     }
 
     // Create a new save
@@ -47,7 +47,7 @@ void SaveManager::UnloadSave(const String& sSlot)
     // Check if save exists
     if(!DoesSaveExist(sSlot))
     {
-        THROW_RUNTIME_ERROR("Save slot '" + sSlot + "' was not registered");
+        throw GeneralError("Save slot '" + sSlot + "' was not registered");
     }
 
     // Unload save
@@ -116,7 +116,7 @@ const Save& SaveManager::GetSave(const String& sSlot) const
     // Check if save exists
     if(!DoesSaveExist(sSlot))
     {
-        THROW_RUNTIME_ERROR("Save slot '" + sSlot + "' was not registered");
+        throw GeneralError("Save slot '" + sSlot + "' was not registered");
     }
 
     // Get save
@@ -212,7 +212,7 @@ void SaveManager::SaveToFile(
     Bool bSuccess = WriteSerializedFile(sFile, sType, jsonData, GetManagers()->GetFileManager()->GetDataSavesDirectory());
     if(!bSuccess)
     {
-        THROW_RUNTIME_ERROR("Writing save '" + sSlot + "' to file '" + sFile + "' as type '" + sType + "' failed");
+        throw GeneralError("Writing save '" + sSlot + "' to file '" + sFile + "' as type '" + sType + "' failed");
     }
 }
 
@@ -226,7 +226,7 @@ void SaveManager::LoadFromFile(
     Bool bSuccess = ReadSerializedFile(sFile, sType, jsonData, GetManagers()->GetFileManager()->GetDataSavesDirectory());
     if(!bSuccess)
     {
-        THROW_RUNTIME_ERROR("Reading save '" + sSlot + "' from file '" + sFile + "' as type '" + sType + "' failed");
+        throw GeneralError("Reading save '" + sSlot + "' from file '" + sFile + "' as type '" + sType + "' failed");
     }
 
     // Load save

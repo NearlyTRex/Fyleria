@@ -180,7 +180,7 @@ CharacterActionResult CharacterActionHandlerSkillAttack::GetSkillAttackResult(
        uNumCriticalHitOnTarget != uNumIndividualAttackTargetDamage ||
        uNumTargetBlockedCriticalHit != uNumIndividualAttackTargetDamage)
     {
-        THROW_RUNTIME_ERROR("Mismatch on size of attack/block lists");
+        throw GeneralError("Mismatch on size of attack/block lists");
     }
     result.SetIndividualAttackIsCriticalCausedArray(vCriticalHitOnTarget);
     result.SetIndividualAttackIsCriticalBlockedArray(vTargetBlockedCriticalHit);

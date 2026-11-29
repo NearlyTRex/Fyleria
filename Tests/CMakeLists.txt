@@ -72,9 +72,9 @@ if(FYLERIA_COVERAGE)
             "-DCONFIG=$<CONFIG>"
             "-DLLVM_PROFDATA=${FYLERIA_LLVM_PROFDATA}"
             "-DLLVM_COV=${FYLERIA_LLVM_COV}"
-            "-DTEST_PROGRAMS=${FYLERIA_TEST_PROGRAMS}"
+            # Joined with |, as a ; would split the definition into arguments of its own
+            "-DTEST_PROGRAMS=$<JOIN:${FYLERIA_TEST_PROGRAMS},|>"
             -P "${PROJECT_SOURCE_DIR}/cmake/FyleriaCoverage.cmake"
         WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
-        COMMAND_EXPAND_LISTS
         VERBATIM)
 endif()

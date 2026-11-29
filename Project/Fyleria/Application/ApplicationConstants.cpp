@@ -12,8 +12,8 @@ const Gecko::String Gecko::APPLICATION_NAME_LONG = "Fyleria Game Engine";
 
 // Application logger
 const Gecko::String Gecko::APPLICATION_LOGGER_NAME = "log";
-const LoggingLevelType Gecko::APPLICATION_LOGGER_LEVEL_MAIN = LoggingLevelTrace;
-const LoggingLevelType Gecko::APPLICATION_LOGGER_LEVEL_TEST = LoggingLevelError;
+const Gecko::LogLevel Gecko::APPLICATION_LOGGER_LEVEL_MAIN = Gecko::LogLevel::Trace;
+const Gecko::LogLevel Gecko::APPLICATION_LOGGER_LEVEL_TEST = Gecko::LogLevel::Error;
 
 // Application config
 const Gecko::String Gecko::APPLICATION_CONFIG_NAME = "Default";

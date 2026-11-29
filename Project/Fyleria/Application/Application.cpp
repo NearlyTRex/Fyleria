@@ -133,11 +133,11 @@ void Application::CheckDataDirectory()
     String sDataDir = GetManagers()->GetFileManager()->GetDataDirectory();
     if(!GetManagers()->GetFileManager()->DoesPathExist(sDataDir))
     {
-        THROW_RUNTIME_ERROR("Unable to find data directory");
+        throw GeneralError("Unable to find data directory");
     }
 }
 
-void Application::InitializeLogging(const String& sLogName, LoggingLevelType eLogLevel)
+void Application::InitializeLogging(const String& sLogName, LogLevel eLogLevel)
 {
     // Get logging location
     String sLogDir = GetManagers()->GetFileManager()->GetDataLogsDirectory();
@@ -157,13 +157,13 @@ void Application::InitializeLogging(const String& sLogName, LoggingLevelType eLo
 void Application::InitializeConfig(const String& sConfigName, const String& sConfigFile)
 {
     // Load config
-    LOG_FORMAT_STATEMENT("Loading config file '{}'", sConfigFile);
+    LogInfo("Loading config file '{}'", sConfigFile);
     if(!GetManagers()->GetConfigManager()->LoadConfigFromFile(sConfigName, sConfigFile))
     {
-        LOG_FORMAT_STATEMENT("Unable to load config file '{}', creating default", sConfigFile);
+        LogInfo("Unable to load config file '{}', creating default", sConfigFile);
         if(!GetManagers()->GetConfigManager()->CreateConfig(sConfigName))
         {
-            THROW_RUNTIME_ERROR("Unable to create default config");
+            throw GeneralError("Unable to create default config");
         }
     }
 
@@ -177,10 +177,10 @@ void Application::InitializeSaves()
     String sSaveDir = GetManagers()->GetFileManager()->GetDataSavesDirectory();
 
     // Create save dir
-    LOG_STATEMENT("Checking save directory");
+    LogInfo("Checking save directory");
     if(!GetManagers()->GetFileManager()->DoesPathExist(sSaveDir))
     {
-        LOG_STATEMENT("Creating save directory");
+        LogInfo("Creating save directory");
         GetManagers()->GetFileManager()->CreateNewDirectory(sSaveDir);
     }
 }
@@ -188,19 +188,19 @@ void Application::InitializeSaves()
 void Application::InitializeTrees()
 {
     // Initialize stat names
-    LOG_STATEMENT("Initializing stat names");
+    LogInfo("Initializing stat names");
     InitializeAllStatNames();
-    LOG_STATEMENT("Finished initializing stat names");
+    LogInfo("Finished initializing stat names");
 
     // Load skill trees
-    LOG_STATEMENT("Loading skill trees");
+    LogInfo("Loading skill trees");
     GetManagers()->GetSkillManager()->LoadSkillTreesIntoMemory();
-    LOG_STATEMENT("Finished loading skill trees");
+    LogInfo("Finished loading skill trees");
 
     // Load item trees
-    LOG_STATEMENT("Loading item trees");
+    LogInfo("Loading item trees");
     GetManagers()->GetItemManager()->LoadItemTreesIntoMemory();
-    LOG_STATEMENT("Finished loading item trees");
+    LogInfo("Finished loading item trees");
 }
 
 void Application::InitializeWindow()
@@ -210,12 +210,12 @@ void Application::InitializeWindow()
     Int iHeight = GetManagers()->GetConfigManager()->GetCurrentConfig().GetScreenHeight();
 
     // Initialize window
-    LOG_STATEMENT("Initializing window");
+    LogInfo("Initializing window");
     if(!MainWindow::GetInstance()->GetBrowserEngine()->Init(APPLICATION_NAME_SHORT, iWidth, iHeight, true))
     {
-        THROW_RUNTIME_ERROR("Unable to initialize window");
+        throw GeneralError("Unable to initialize window");
     }
-    LOG_STATEMENT("Finished initializing window");
+    LogInfo("Finished initializing window");
 }
 
 void Application::FinalizeLogging()
@@ -227,27 +227,27 @@ void Application::FinalizeLogging()
 void Application::FinalizeCharacters()
 {
     // Unload characters
-    LOG_STATEMENT("Unloading characters");
+    LogInfo("Unloading characters");
     GetManagers()->GetCharacterManager()->UnloadAllCharacters();
-    LOG_STATEMENT("Finished unloading characters");
+    LogInfo("Finished unloading characters");
 
     // Unload parties
-    LOG_STATEMENT("Unloading parties");
+    LogInfo("Unloading parties");
     GetManagers()->GetCharacterPartyManager()->UnloadAllParties();
-    LOG_STATEMENT("Finished unloading parties");
+    LogInfo("Finished unloading parties");
 }
 
 void Application::FinalizeTrees()
 {
     // Unload skill trees
-    LOG_STATEMENT("Unloading skill trees");
+    LogInfo("Unloading skill trees");
     GetManagers()->GetSkillManager()->UnloadSkillTreesFromMemory();
-    LOG_STATEMENT("Finished unloading skill trees");
+    LogInfo("Finished unloading skill trees");
 
     // Unload item trees
-    LOG_STATEMENT("Unloading item trees");
+    LogInfo("Unloading item trees");
     GetManagers()->GetItemManager()->UnloadItemTreesFromMemory();
-    LOG_STATEMENT("Finished unloading item trees");
+    LogInfo("Finished unloading item trees");
 }
 
 };

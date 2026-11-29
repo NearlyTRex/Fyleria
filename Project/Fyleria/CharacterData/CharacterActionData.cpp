@@ -98,7 +98,7 @@ void CharacterActionData::ApplyActionCost(
     // Get total costs
     const Int iTotalHPCost = action.GetCostHP() + progressData.GetHealthCostDelta();
     const Int iTotalMPCost = action.GetCostMP() + progressData.GetMagicCostDelta();
-    const Int iTotalEPCost = action.GetCostHP() + progressData.GetEnergyCostDelta();
+    const Int iTotalEPCost = action.GetCostEP() + progressData.GetEnergyCostDelta();
     const Int iTotalAPCost = action.GetCostAP();
 
     // Apply HP/MP/EP costs

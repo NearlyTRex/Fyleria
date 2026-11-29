@@ -208,7 +208,7 @@ const CharacterParty& CharacterPartyManager::GetPartyByID(const String& sPartyID
     // Check if party exists
     if(!DoesPartyExistByID(sPartyID))
     {
-        THROW_RUNTIME_ERROR("Party '" + sPartyID + "' was not registered");
+        throw GeneralError("Party '" + sPartyID + "' was not registered");
     }
 
     // Get party
@@ -217,7 +217,7 @@ const CharacterParty& CharacterPartyManager::GetPartyByID(const String& sPartyID
     {
         return iSearch->second;
     }
-    THROW_RUNTIME_ERROR("Invalid or unknown party ID requested: " + sPartyID);
+    throw GeneralError("Invalid or unknown party ID requested: " + sPartyID);
 }
 
 CharacterParty& CharacterPartyManager::GetPartyByID(const String& sPartyID)
@@ -239,7 +239,7 @@ const CharacterParty& CharacterPartyManager::GetPartyByType(const String& sParty
         default:
             break;
     }
-    THROW_RUNTIME_ERROR("Invalid or unknown party type requested: " + sPartyType);
+    throw GeneralError("Invalid or unknown party type requested: " + sPartyType);
 }
 
 CharacterParty& CharacterPartyManager::GetPartyByType(const String& sPartyType)
@@ -253,7 +253,7 @@ const CharacterParty& CharacterPartyManager::GetCurrentAllyParty() const
     // Check current ally party
     if(GetCurrentAllyPartyID() == "")
     {
-        THROW_RUNTIME_ERROR("No current ally party set");
+        throw GeneralError("No current ally party set");
     }
 
     // Get current ally party
@@ -271,7 +271,7 @@ const CharacterParty& CharacterPartyManager::GetCurrentEnemyParty() const
     // Check current enemy party
     if(GetCurrentEnemyPartyID() == "")
     {
-        THROW_RUNTIME_ERROR("No current enemy party set");
+        throw GeneralError("No current enemy party set");
     }
 
     // Get current enemy party

@@ -127,7 +127,7 @@ Bool CharacterManager::GenerateCharacter(const String& sCharacterID, const Chara
     }
 
     // Log start
-    LOG_FORMAT_STATEMENT("Generating character (CharacterID = '{}') ...", sCharacterID.c_str());
+    LogInfo("Generating character (CharacterID = '{}') ...", sCharacterID.c_str());
 
     // Create a new character
     CreateCharacter(sCharacterID);
@@ -155,13 +155,13 @@ const Character& CharacterManager::GetCharacter(const String& sCharacterID) cons
     // Check character ID
     if(!IsValidCharacterID(sCharacterID))
     {
-        THROW_RUNTIME_ERROR("Character ID '" + sCharacterID + "' was not valid");
+        throw GeneralError("Character ID '" + sCharacterID + "' was not valid");
     }
 
     // Check if character exists
     if(!DoesCharacterExist(sCharacterID))
     {
-        THROW_RUNTIME_ERROR("Character with ID '" + sCharacterID + "' was not registered");
+        throw GeneralError("Character with ID '" + sCharacterID + "' was not registered");
     }
 
     // Get character
@@ -170,7 +170,7 @@ const Character& CharacterManager::GetCharacter(const String& sCharacterID) cons
     {
         return iSearch->second;
     }
-    THROW_RUNTIME_ERROR("Invalid or unknown character ID requested: " + sCharacterID);
+    throw GeneralError("Invalid or unknown character ID requested: " + sCharacterID);
 }
 
 Character& CharacterManager::GetCharacter(const String& sCharacterID)
@@ -201,7 +201,7 @@ Bool CharacterManager::ApplyStatChange(
     if((skillIndex.empty() && itemIndex.empty()) ||
        change.GetStatChangeEntries().empty())
     {
-        LOG_FORMAT_STATEMENT("Skipping stat change (Skill = '{}', "
+        LogInfo("Skipping stat change (Skill = '{}', "
                              "Item = '{}', "
                              "StatChangeEntries = {})",
             skillIndex.GetTreeBranchLeafType().c_str(),
@@ -215,7 +215,7 @@ Bool CharacterManager::ApplyStatChange(
     StringArray vDestCharIDs;
     if(!change.GetResolvedCharacterArrays(vSourceCharIDs, vDestCharIDs))
     {
-        LOG_FORMAT_STATEMENT("Invalid character IDs (Skill = '{}', "
+        LogInfo("Invalid character IDs (Skill = '{}', "
                              "Item = '{}', "
                              "StatChangeEntries = {})",
             skillIndex.GetTreeBranchLeafType().c_str(),
@@ -226,7 +226,7 @@ Bool CharacterManager::ApplyStatChange(
 
     // Get tree index info
     const TreeIndex& treeIndex = (!skillIndex.empty()) ? skillIndex : itemIndex;
-    LOG_FORMAT_STATEMENT("Applying stat change (Tree = '{}', "
+    LogInfo("Applying stat change (Tree = '{}', "
                          "Branch = '{}', "
                          "Leaf = '{}', "
                          "StatChangeEntries = {}, "
@@ -248,7 +248,7 @@ Bool CharacterManager::ApplyStatChange(
         String sOperationType = entry.GetOperationType();
         if(sOperationType.empty())
         {
-            WARNING_FORMAT_STATEMENT("Stat change (tree = '{}', type = '{}', skill = '{}') is missing a valid operation type",
+            LogWarning("Stat change (tree = '{}', type = '{}', skill = '{}') is missing a valid operation type",
                 treeIndex.GetTree().c_str(),
                 treeIndex.GetBranch().c_str(),
                 treeIndex.GetLeaf().c_str());
@@ -259,7 +259,7 @@ Bool CharacterManager::ApplyStatChange(
         String sAssignmentType = entry.GetAssignmentType();
         if(sAssignmentType.empty())
         {
-            WARNING_FORMAT_STATEMENT("Stat change (tree = '{}', type = '{}', skill = '{}') is missing a valid assignment type",
+            LogWarning("Stat change (tree = '{}', type = '{}', skill = '{}') is missing a valid assignment type",
                 treeIndex.GetTree().c_str(),
                 treeIndex.GetBranch().c_str(),
                 treeIndex.GetLeaf().c_str());

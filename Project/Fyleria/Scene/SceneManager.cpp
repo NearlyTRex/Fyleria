@@ -83,14 +83,14 @@ void SceneManager::AddScene(const String& sSceneID)
 void SceneManager::AddScene(const String& sSceneID, const SceneSharedPtr& pScene)
 {
     // Add scene
-    LOG_FORMAT_STATEMENT("Adding scene '{}'", sSceneID.c_str());
+    LogInfo("Adding scene '{}'", sSceneID.c_str());
     GetScenes().insert({sSceneID, pScene});
 }
 
 void SceneManager::RemoveScene(const String& sSceneID)
 {
     // Remove scene
-    LOG_FORMAT_STATEMENT("Removing scene '{}'", sSceneID.c_str());
+    LogInfo("Removing scene '{}'", sSceneID.c_str());
     GetScenes().erase(sSceneID);
 }
 
@@ -102,7 +102,7 @@ void SceneManager::SwitchToScene(const String& sSceneID)
     // Skip if it still does not exist
     if(!DoesSceneExist(sSceneID))
     {
-        ERROR_FORMAT_STATEMENT("Scene '{}' does not exist", sSceneID.c_str());
+        LogError("Scene '{}' does not exist", sSceneID.c_str());
         return;
     }
 
@@ -110,7 +110,7 @@ void SceneManager::SwitchToScene(const String& sSceneID)
     String sCurrentSceneID = GetCurrentSceneID();
     if(sCurrentSceneID == sSceneID)
     {
-        ERROR_FORMAT_STATEMENT("Already in scene '{}'", sSceneID.c_str());
+        LogError("Already in scene '{}'", sSceneID.c_str());
         return;
     }
 
@@ -118,13 +118,13 @@ void SceneManager::SwitchToScene(const String& sSceneID)
     if(DoesSceneExist(sCurrentSceneID) && (sCurrentSceneID != sSceneID))
     {
         // Finish it
-        LOG_FORMAT_STATEMENT("Finishing scene '{}'", sCurrentSceneID.c_str());
+        LogInfo("Finishing scene '{}'", sCurrentSceneID.c_str());
         GetCurrentScene()->Finish();
         GetCurrentScene()->Unbind();
     }
 
     // Start new scene
-    LOG_FORMAT_STATEMENT("Starting scene '{}'", sSceneID.c_str());
+    LogInfo("Starting scene '{}'", sSceneID.c_str());
     SetCurrentSceneID(sSceneID);
     GetCurrentScene()->Bind();
     GetCurrentScene()->Start();
@@ -146,7 +146,7 @@ const SceneSharedPtr& SceneManager::GetScene(const String& sSceneID) const
     {
         return iSearch->second;
     }
-    THROW_RUNTIME_ERROR("Invalid or unknown scene ID requested: " + sSceneID);
+    throw GeneralError("Invalid or unknown scene ID requested: " + sSceneID);
 }
 
 SceneSharedPtr& SceneManager::GetScene(const String& sSceneID)
@@ -161,7 +161,7 @@ const SceneSharedPtr& SceneManager::GetCurrentScene() const
     String sCurrentSceneID = GetCurrentSceneID();
     if(sCurrentSceneID.empty())
     {
-        THROW_RUNTIME_ERROR("No current scene ID was set");
+        throw GeneralError("No current scene ID was set");
     }
 
     // Get current scene

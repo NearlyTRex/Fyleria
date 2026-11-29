@@ -37,7 +37,7 @@ all_gates=(coverage tidy asan)
 
 # The share of the engine's lines, functions and branch arms the tests must reach. It only
 # rises, as each module is brought up to the standard, until it is 100.
-coverage_floor=30.7
+coverage_floor=32.1
 
 while [ "$#" -gt 0 ]; do
     case "$1" in
