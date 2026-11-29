@@ -1,67 +1,50 @@
-// Fyleria Engine
-// Copyright (c) 2019 Go Go Gecko Productions. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+// SPDX-License-Identifier: BSD-2-Clause
 
-// Internal includes
 #include "Utility/FantasyName.h"
-#include "Utility/Templates.h"
+
 #include "Utility/Converters.h"
+#include "Utility/Random.h"
 
-namespace Gecko
-{
+#include <array>
+#include <namegen.h>
+#include <random>
+#include <string>
+#include <string_view>
 
-String GenerateRandomFantasyName(const String& sPattern)
-{
-    FantasyNameGenerator generator(sPattern);
+namespace Gecko {
+namespace {
+
+constexpr std::array<std::string_view, 18> kNamePatterns = {
+    MIDDLE_EARTH,
+    JAPANESE_NAMES_CONSTRAINED,
+    JAPANESE_NAMES_DIVERSE,
+    CHINESE_NAMES,
+    GREEK_NAMES,
+    HAWAIIAN_NAMES_1,
+    HAWAIIAN_NAMES_2,
+    OLD_LATIN_PLACE_NAMES,
+    DRAGONS_PERN,
+    DRAGON_RIDERS,
+    POKEMON,
+    FANTASY_S_A,
+    FANTASY_H_L,
+    FANTASY_N_L,
+    FANTASY_K_N,
+    FANTASY_J_G_Z,
+    FANTASY_K_J_Y,
+    FANTASY_S_E,
+};
+
+} // namespace
+
+std::string GenerateRandomFantasyName(const std::string &pattern) {
+    NameGen::Generator generator(pattern);
     return ConvertToSimpleCaseString(generator.toString());
 }
 
-String GetRandomNamePattern()
-{
-    const StringArray vNamePatterns = {
-        GetMiddleEarthNamePattern(),
-        GetJapaneseNameConstrainedPattern(),
-        GetJapaneseNameDiversePattern(),
-        GetChineseNamePattern(),
-        GetGreekNamePattern(),
-        GetHawaiianName1Pattern(),
-        GetHawaiianName2Pattern(),
-        GetOldLatinPlaceNamePattern(),
-        GetDragonPernNamePattern(),
-        GetDragonRiderNamePattern(),
-        GetPokemonNamePattern(),
-        GetFantasySANamePattern(),
-        GetFantasyHLNamePattern(),
-        GetFantasyNLNamePattern(),
-        GetFantasyKNNamePattern(),
-        GetFantasyJGZNamePattern(),
-        GetFantasyKJYNamePattern(),
-        GetFantasySENamePattern()
-    };
-    return GetRandomVectorValue<String>(vNamePatterns);
+std::string GetRandomNamePattern() {
+    std::uniform_int_distribution<int> pick(0, static_cast<int>(kNamePatterns.size()) - 1);
+    return std::string(kNamePatterns.at(static_cast<std::size_t>(pick(GetRandomGenerator()))));
 }
 
-String GetCapitalizationToken() { return String("!"); }
-String GetReverseToken() { return String("~"); }
-String GetMiddleEarthNamePattern() { return String(MIDDLE_EARTH); }
-String GetJapaneseNameConstrainedPattern() { return String(JAPANESE_NAMES_CONSTRAINED); }
-String GetJapaneseNameDiversePattern() { return String(JAPANESE_NAMES_DIVERSE); }
-String GetChineseNamePattern() { return String(CHINESE_NAMES); }
-String GetGreekNamePattern() { return String(GREEK_NAMES); }
-String GetHawaiianName1Pattern() { return String(HAWAIIAN_NAMES_1); }
-String GetHawaiianName2Pattern() { return String(HAWAIIAN_NAMES_2); }
-String GetOldLatinPlaceNamePattern() { return String(OLD_LATIN_PLACE_NAMES); }
-String GetDragonPernNamePattern() { return String(DRAGONS_PERN); }
-String GetDragonRiderNamePattern() { return String(DRAGON_RIDERS); }
-String GetPokemonNamePattern() { return String(POKEMON); }
-String GetFantasyVowelsRNamePattern() { return String(FANTASY_VOWELS_R); }
-String GetFantasySANamePattern() { return String(FANTASY_S_A); }
-String GetFantasyHLNamePattern() { return String(FANTASY_H_L); }
-String GetFantasyNLNamePattern() { return String(FANTASY_N_L); }
-String GetFantasyKNNamePattern() { return String(FANTASY_K_N); }
-String GetFantasyJGZNamePattern() { return String(FANTASY_J_G_Z); }
-String GetFantasyKJYNamePattern() { return String(FANTASY_K_J_Y); }
-String GetFantasySENamePattern() { return String(FANTASY_S_E); }
-
-};
+} // namespace Gecko

@@ -1,50 +1,21 @@
-// Fyleria Engine
-// Copyright (c) 2019 Go Go Gecko Productions. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+// SPDX-License-Identifier: BSD-2-Clause
 
-#ifndef _GECKO_UTILITY_CONVERTERS_H_
-#define _GECKO_UTILITY_CONVERTERS_H_
+#pragma once
 
-// Internal includes
-#include "Utility/Types.h"
+#include <cstdint>
+#include <string>
+#include <string_view>
 
-namespace Gecko
-{
+namespace Gecko {
 
-// Convert string to wide string
-WString ConvertStringToWideString(const String& sString);
+// Game time in seconds as days:hours:minutes:seconds, a game day being twelve hours
+std::string ConvertGameTimeToString(std::uint64_t seconds);
 
-// Convert wide string to string
-String ConvertWideStringToString(const WString& sWideString);
+// Each word's first letter upper case and its other letters lower case; a word starts at the
+// first letter after the start or after whitespace, and non-letters pass through unchanged
+std::string ConvertToSimpleCaseString(std::string_view text);
 
-// Convert game time to string
-String ConvertGameTimeToString(ULongLong uTime);
+// Every byte but ASCII letters, digits and the kept characters as %xx in lower-case hex
+std::string ConvertToUrlEncodedString(std::string_view text, std::string_view kept);
 
-// Convert string to simple case string
-String ConvertToSimpleCaseString(const String& sString);
-
-// Convert to url encoded string
-String ConvertToUrlEncodedString(const String& sString, const UByteArray& vIgnoreChars);
-
-// Convert to url decoded string
-String ConvertToUrlDecodedString(const String& sString);
-
-// Convert byte to hex string
-String ConvertByteToHexString(UByte uByte);
-
-// Convert hex string to byte
-UByte ConvertHexStringToByte(const String& sString);
-
-// Convert string to token array
-StringArray ConvertStringToTokenArray(const String& sString, const String& sChars);
-
-// Convert query string to string map
-StringStringMap ConvertQueryStringToStringMap(const String& sQuery);
-
-// Convert size to string containing the correct type
-String ConvertSizeToString(FixedSigned64 uSize);
-
-};
-
-#endif
+} // namespace Gecko

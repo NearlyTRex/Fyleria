@@ -216,12 +216,12 @@ CharacterSkillData CharacterGenerator::GenerateSkillData() const
 
 String CharacterGenerator::GenerateFirstName() const
 {
-    return String(GetUseRandomName() ? GenerateRandomFantasyName(GetCapitalizationToken() + GetFirstNamePattern()) : GetFirstName());
+    return String(GetUseRandomName() ? GenerateRandomFantasyName(String(kCapitalizationToken) + GetFirstNamePattern()) : GetFirstName());
 }
 
 String CharacterGenerator::GenerateLastName() const
 {
-    return String(GetUseRandomName() ? GenerateRandomFantasyName(GetCapitalizationToken() + GetLastNamePattern()) : GetLastName());
+    return String(GetUseRandomName() ? GenerateRandomFantasyName(String(kCapitalizationToken) + GetLastNamePattern()) : GetLastName());
 }
 
 Int CharacterGenerator::GenerateAge() const

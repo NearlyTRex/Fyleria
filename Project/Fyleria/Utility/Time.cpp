@@ -1,25 +1,25 @@
-// Fyleria Engine
-// Copyright (c) 2019 Go Go Gecko Productions. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+// SPDX-License-Identifier: BSD-2-Clause
 
-// Internal includes
 #include "Utility/Time.h"
 
-namespace Gecko
-{
+#include <ctime>
+#include <iomanip>
+#include <sstream>
+#include <string>
 
-String GetFormattedTimestamp(const TimeType& time, const String& sFormat)
-{
-    String sTimestamp;
-#if defined(PLATFORM_OS_WINDOWS)
-    TimeInfo info;
-    localtime_s(&info, &time);
-    sTimestamp = BoostLexicalCast<String>(STDPutTime(&info, sFormat.c_str()));
+namespace Gecko {
+
+std::string GetFormattedTimestamp(std::time_t time, const std::string &format) {
+    std::tm local{};
+    // The reentrant forms: std::localtime shares one result between every thread
+#ifdef _WIN32
+    localtime_s(&local, &time);
 #else
-    sTimestamp = BoostLexicalCast<String>(STDPutTime(STDLocalTime(&time), sFormat.c_str()));
+    localtime_r(&time, &local);
 #endif
-    return sTimestamp;
+    std::ostringstream stream;
+    stream << std::put_time(&local, format.c_str());
+    return stream.str();
 }
 
-};
+} // namespace Gecko

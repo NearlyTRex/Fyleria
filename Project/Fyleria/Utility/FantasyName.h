@@ -1,54 +1,19 @@
-// Fyleria Engine
-// Copyright (c) 2019 Go Go Gecko Productions. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+// SPDX-License-Identifier: BSD-2-Clause
 
-#ifndef _GECKO_UTILITY_FANTASYNAME_H_
-#define _GECKO_UTILITY_FANTASYNAME_H_
+#pragma once
 
-// External includes
-#include <namegen.h>
+#include <string>
+#include <string_view>
 
-// Internal includes
-#include "Utility/Types.h"
+namespace Gecko {
 
-namespace Gecko
-{
+// A name generated from a FantasyName pattern, in simple case
+std::string GenerateRandomFantasyName(const std::string &pattern);
 
-// FantasyName types
-typedef NameGen::Generator FantasyNameGenerator;
+// One of the patterns character names are generated from, drawn at random
+std::string GetRandomNamePattern();
 
-// Generate a random fantasy name
-String GenerateRandomFantasyName(const String& sPattern);
+// Leads a pattern whose generated name starts with a capital
+inline constexpr std::string_view kCapitalizationToken = "!";
 
-// Get random name pattern
-String GetRandomNamePattern();
-
-// Tokens
-String GetCapitalizationToken();
-String GetReverseToken();
-
-// Prebuilt patterns
-String GetMiddleEarthNamePattern();
-String GetJapaneseNameConstrainedPattern();
-String GetJapaneseNameDiversePattern();
-String GetChineseNamePattern();
-String GetGreekNamePattern();
-String GetHawaiianName1Pattern();
-String GetHawaiianName2Pattern();
-String GetOldLatinPlaceNamePattern();
-String GetDragonPernNamePattern();
-String GetDragonRiderNamePattern();
-String GetPokemonNamePattern();
-String GetFantasyVowelsRNamePattern();
-String GetFantasySANamePattern();
-String GetFantasyHLNamePattern();
-String GetFantasyNLNamePattern();
-String GetFantasyKNNamePattern();
-String GetFantasyJGZNamePattern();
-String GetFantasyKJYNamePattern();
-String GetFantasySENamePattern();
-
-};
-
-#endif
+} // namespace Gecko

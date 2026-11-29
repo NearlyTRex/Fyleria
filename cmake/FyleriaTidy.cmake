@@ -5,7 +5,10 @@
 
 set(FYLERIA_TIDY_PATHS
     Tests/
-    Project/Fyleria/Utility/Random.cpp)
+    Project/Fyleria/Utility/Converters.cpp
+    Project/Fyleria/Utility/FantasyName.cpp
+    Project/Fyleria/Utility/Random.cpp
+    Project/Fyleria/Utility/Time.cpp)
 
 if(FYLERIA_LLVM_MAJOR)
     find_program(FYLERIA_RUN_CLANG_TIDY NAMES run-clang-tidy-${FYLERIA_LLVM_MAJOR} run-clang-tidy
