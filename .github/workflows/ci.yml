@@ -16,13 +16,19 @@ concurrency:
 jobs:
   lint:
     name: Lint
-    uses: NearlyTRex/Workflows/.github/workflows/lint.yml@8d2df6641034b3c12bcea6ff8c0f2054e314fd9d # v0.2.32
+    uses: NearlyTRex/Workflows/.github/workflows/lint.yml@4bcb85e6203f80865d6c513e006b60c9c70c86a1 # v0.2.38
     permissions:
       contents: read
+    with:
+      # Logic belongs in a script that can be tested
+      inline-scripts: true
+      # TestRex checks the files at the standard, with the compiler's own release; the rest of the
+      # engine, and the vendored libraries, are not formatted yet
+      clang-format: false
 
   gates:
     name: Gates
-    uses: NearlyTRex/Workflows/.github/workflows/cpp-build.yml@8d2df6641034b3c12bcea6ff8c0f2054e314fd9d # v0.2.32
+    uses: NearlyTRex/Workflows/.github/workflows/cpp-build.yml@4bcb85e6203f80865d6c513e006b60c9c70c86a1 # v0.2.38
     permissions:
       contents: read
     with:
@@ -40,7 +46,7 @@ jobs:
 
   build:
     name: Build (${{ matrix.platform }}, ${{ matrix.mode }})
-    uses: NearlyTRex/Workflows/.github/workflows/cpp-build.yml@8d2df6641034b3c12bcea6ff8c0f2054e314fd9d # v0.2.32
+    uses: NearlyTRex/Workflows/.github/workflows/cpp-build.yml@4bcb85e6203f80865d6c513e006b60c9c70c86a1 # v0.2.38
     permissions:
       contents: read
     strategy:
@@ -72,3 +78,14 @@ jobs:
       artifact-path: |
         Bin/FyleriaMain_${{ matrix.platform }}_x86_64_${{ matrix.mode }}*
         Bin/FyleriaTest*_${{ matrix.platform }}_x86_64_${{ matrix.mode }}*
+
+  # The one check to require: it fails unless every job above passed
+  passed:
+    name: CI Passed
+    needs: [lint, gates, build]
+    if: always()
+    uses: NearlyTRex/Workflows/.github/workflows/checks-passed.yml@4bcb85e6203f80865d6c513e006b60c9c70c86a1 # v0.2.38
+    permissions:
+      contents: read
+    with:
+      needs: ${{ toJSON(needs) }}

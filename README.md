@@ -92,8 +92,8 @@ They build with warnings as errors.
 - **asan**: the tests on the `linux-asan` preset.
 
 `./gates.sh tidy asan` runs only the ones named. They run at low priority, compiles and tests on
-at most half the cores and clang-tidy on at most 6, unless `--jobs N` says otherwise. They need LLVM 23's clang-tidy,
-clang-format, llvm-profdata and llvm-cov, and `python3-venv`.
+at most half the cores and clang-tidy on at most 6, unless `--jobs N` says otherwise. They need
+LLVM 23's clang-tidy, clang-format, llvm-profdata and llvm-cov, and `python3-venv`.
 
 ### Linux
 
