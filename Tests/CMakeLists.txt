@@ -14,8 +14,8 @@ set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-# Warnings as errors in the tests, which the engine's code reaches as system
-# headers until its modules are brought up to the same standard
+# Warnings as errors in the tests; the engine's headers, reached as system
+# headers (Project/Fyleria/CMakeLists.txt), are left out of them
 add_library(FyleriaTestOptions INTERFACE)
 if(MSVC)
     target_compile_options(FyleriaTestOptions INTERFACE /W4 /WX /external:anglebrackets /external:W0)
@@ -72,9 +72,9 @@ if(FYLERIA_COVERAGE)
             "-DCONFIG=$<CONFIG>"
             "-DLLVM_PROFDATA=${FYLERIA_LLVM_PROFDATA}"
             "-DLLVM_COV=${FYLERIA_LLVM_COV}"
-            "-DTEST_PROGRAMS=${FYLERIA_TEST_PROGRAMS}"
+            # Joined with |, as a ; would split the definition into arguments of its own
+            "-DTEST_PROGRAMS=$<JOIN:${FYLERIA_TEST_PROGRAMS},|>"
             -P "${PROJECT_SOURCE_DIR}/cmake/FyleriaCoverage.cmake"
         WORKING_DIRECTORY "${PROJECT_BINARY_DIR}"
-        COMMAND_EXPAND_LISTS
         VERBATIM)
 endif()

@@ -87,7 +87,7 @@ const TreeIndexArray& CharacterStatChangeData::GetPassiveChanges(const String& s
         default:
             break;
     }
-    THROW_RUNTIME_ERROR("Invalid or unknown tree index type requested: " + sTreeIndexType);
+    throw GeneralError("Invalid or unknown tree index type requested: " + sTreeIndexType);
 }
 
 const TreeIndexArray& CharacterStatChangeData::GetActiveChanges(const String& sTreeIndexType) const
@@ -102,7 +102,7 @@ const TreeIndexArray& CharacterStatChangeData::GetActiveChanges(const String& sT
         default:
             break;
     }
-    THROW_RUNTIME_ERROR("Invalid or unknown tree index type requested: " + sTreeIndexType);
+    throw GeneralError("Invalid or unknown tree index type requested: " + sTreeIndexType);
 }
 
 const TreeIndexArray& CharacterStatChangeData::GetActionableChanges(const String& sTreeIndexType) const
@@ -117,7 +117,7 @@ const TreeIndexArray& CharacterStatChangeData::GetActionableChanges(const String
         default:
             break;
     }
-    THROW_RUNTIME_ERROR("Invalid or unknown tree index type requested: " + sTreeIndexType);
+    throw GeneralError("Invalid or unknown tree index type requested: " + sTreeIndexType);
 }
 
 void CharacterStatChangeData::AddProlongedStatChange(const String& sKey, const ProlongedStatChange& change)

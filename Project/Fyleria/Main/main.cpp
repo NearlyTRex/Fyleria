@@ -93,14 +93,9 @@ int main(int argc, char** argv)
         app.Finalize();
         return EXIT_SUCCESS;
     }
-    catch (Gecko::GeneralError& e)
-    {
-        ERROR_FORMAT_STATEMENT("Caught exception: {}", e.what());
-        return EXIT_FAILURE;
-    }
     catch (STDException& e)
     {
-        ERROR_FORMAT_STATEMENT("Caught exception: {}", e.what());
+        Gecko::LogError("Caught exception: {}", e.what());
         return EXIT_FAILURE;
     }
 }

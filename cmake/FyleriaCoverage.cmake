@@ -26,6 +26,7 @@ endif()
 execute_process(COMMAND "${LLVM_PROFDATA}" merge -sparse ${_raw} -o "${_profiles}/merged.profdata"
                 COMMAND_ERROR_IS_FATAL ANY)
 
+string(REPLACE "|" ";" TEST_PROGRAMS "${TEST_PROGRAMS}")
 list(POP_FRONT TEST_PROGRAMS _first)
 set(_objects "")
 foreach(_program IN LISTS TEST_PROGRAMS)
@@ -33,7 +34,7 @@ foreach(_program IN LISTS TEST_PROGRAMS)
 endforeach()
 execute_process(
     COMMAND "${LLVM_COV}" export -format=lcov "-instr-profile=${_profiles}/merged.profdata"
-            "-ignore-filename-regex=/Project/Libs/|/Tests/|/_deps/|/generated/" "${_first}" ${_objects}
+            "-ignore-filename-regex=^/usr/|/Project/Libs/|/Tests/|/_deps/|/generated/" "${_first}" ${_objects}
     OUTPUT_FILE "${_profiles}/coverage.lcov"
     COMMAND_ERROR_IS_FATAL ANY)
 message(STATUS "coverage: ${_profiles}/coverage.lcov")

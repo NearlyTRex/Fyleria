@@ -77,7 +77,7 @@ const Config& ConfigManager::GetConfig(const String& sName) const
     // Check if config exists
     if(!DoesConfigExist(sName))
     {
-        THROW_RUNTIME_ERROR("Config with name '" + sName + "' was not found");
+        throw GeneralError("Config with name '" + sName + "' was not found");
     }
 
     // Get config
@@ -86,7 +86,7 @@ const Config& ConfigManager::GetConfig(const String& sName) const
     {
         return iSearch->second;
     }
-    THROW_RUNTIME_ERROR("Invalid or unknown config requested: " + sName);
+    throw GeneralError("Invalid or unknown config requested: " + sName);
 }
 
 Config& ConfigManager::GetConfig(const String& sName)

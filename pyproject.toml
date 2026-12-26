@@ -15,13 +15,58 @@ integration_suites = []
 # clang-format from the compiler's own LLVM release
 clang_format = "clang-format-23"
 # The C++ beside the tests that clang-format checks: the shared test support,
-# then each engine module as it is brought up to ENGINE.md's standard
-cpp_sources = ["Tests/support", "Project/Fyleria/Utility/Random.h", "Project/Fyleria/Utility/Random.cpp"]
-# The engine sources that have their mirrored tests; each module joins as it
-# is brought up to the standard, until this is the whole of Project/Fyleria
+# then the engine files at the standard
+# legacy: FYLERIA_MODERNISED in cmake/FyleriaModernised.cmake, until it is the whole of Project/Fyleria
+cpp_sources = [
+    "Tests/support",
+    "Project/Fyleria/Utility/Algorithms.h",
+    "Project/Fyleria/Utility/Converters.h",
+    "Project/Fyleria/Utility/Converters.cpp",
+    "Project/Fyleria/Utility/Errors.h",
+    "Project/Fyleria/Utility/Errors.cpp",
+    "Project/Fyleria/Utility/FantasyName.h",
+    "Project/Fyleria/Utility/FantasyName.cpp",
+    "Project/Fyleria/Utility/Json.h",
+    "Project/Fyleria/Utility/Logging.h",
+    "Project/Fyleria/Utility/Logging.cpp",
+    "Project/Fyleria/Utility/Random.h",
+    "Project/Fyleria/Utility/Random.cpp",
+    "Project/Fyleria/Utility/Time.h",
+    "Project/Fyleria/Utility/Time.cpp",
+]
+# The engine sources that have their mirrored tests
+# legacy: the modules with tests so far, until this is the whole of Project/Fyleria
 require_tests_for = [
     "Project/Fyleria/Character/CharacterGenerator.cpp",
     "Project/Fyleria/Character/CharacterManager.cpp",
+    "Project/Fyleria/CharacterData/CharacterActionData.cpp",
     "Project/Fyleria/CharacterParty/CharacterPartyManager.cpp",
+    "Project/Fyleria/Utility/Algorithms.h",
+    "Project/Fyleria/Utility/Converters.cpp",
+    "Project/Fyleria/Utility/Errors.cpp",
+    "Project/Fyleria/Utility/FantasyName.cpp",
+    "Project/Fyleria/Utility/Logging.cpp",
     "Project/Fyleria/Utility/Random.cpp",
+    "Project/Fyleria/Utility/Time.cpp",
 ]
+# How the engine is structured, from pytest-testrex's design and architecture rules
+architecture_sources = ["Project/Fyleria"]
+design_sources = ["Project/Fyleria"]
+# Called by nlohmann::json, which finds it by name
+dead_code_allowed = ["to_json"]
+# Every line a branch writes or edits is run by a test, however low the floor in gates.sh is
+changed_line_coverage = true
+
+[tool.testrex.baseline]
+# Findings the engine had when each rule was adopted; lowered as they are fixed, never raised
+component-cycles = 83
+complexity = 8
+function-size = 46
+class-size = 14
+duplication = 17
+dead-code = 147
+
+# What a pull request is checked with beyond Lint, Security and Gate Guard, for the Workflows
+# library's gates.py, which runs them all before a push
+[tool.workflows.gates]
+"Tests, clang-tidy and sanitizers" = "./gates.sh"

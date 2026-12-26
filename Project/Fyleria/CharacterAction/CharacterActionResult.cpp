@@ -21,7 +21,7 @@ CharacterActionResult::CharacterActionResult(const Json& jsonData)
 
 CharacterActionResult::CharacterActionResult(const String& jsonString)
 {
-    from_json(JsonParse(jsonString), *this);
+    from_json(Json::parse(jsonString), *this);
 }
 
 CharacterActionResult::~CharacterActionResult()

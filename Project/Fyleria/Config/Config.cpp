@@ -25,7 +25,7 @@ Config::Config(const Json& jsonData)
 
 Config::Config(const String& jsonString)
 {
-    from_json(JsonParse(jsonString), *this);
+    from_json(Json::parse(jsonString), *this);
 }
 
 Config::~Config()

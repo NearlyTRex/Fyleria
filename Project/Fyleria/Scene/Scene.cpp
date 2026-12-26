@@ -11,6 +11,8 @@
 #include "Application/Application.h"
 #include "Window/MainWindow.h"
 #include "Utility/Tags.h"
+#include "Utility/Types.h"
+#include "Utility/Macros.h"
 #include "Utility/Json.h"
 
 namespace Gecko

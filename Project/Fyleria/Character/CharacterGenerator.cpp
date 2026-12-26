@@ -10,7 +10,7 @@
 #include "Application/Application.h"
 #include "Utility/FantasyName.h"
 #include "Utility/JsonMacros.h"
-#include "Utility/Templates.h"
+#include "Utility/Random.h"
 
 namespace Gecko
 {
@@ -26,7 +26,7 @@ CharacterGenerator::CharacterGenerator(const Json& jsonData)
 
 CharacterGenerator::CharacterGenerator(const String& jsonString)
 {
-    from_json(JsonParse(jsonString), *this);
+    from_json(Json::parse(jsonString), *this);
 }
 
 CharacterGenerator::~CharacterGenerator()
@@ -216,12 +216,12 @@ CharacterSkillData CharacterGenerator::GenerateSkillData() const
 
 String CharacterGenerator::GenerateFirstName() const
 {
-    return String(GetUseRandomName() ? GenerateRandomFantasyName(GetCapitalizationToken() + GetFirstNamePattern()) : GetFirstName());
+    return String(GetUseRandomName() ? GenerateRandomFantasyName(String(kCapitalizationToken) + GetFirstNamePattern()) : GetFirstName());
 }
 
 String CharacterGenerator::GenerateLastName() const
 {
-    return String(GetUseRandomName() ? GenerateRandomFantasyName(GetCapitalizationToken() + GetLastNamePattern()) : GetLastName());
+    return String(GetUseRandomName() ? GenerateRandomFantasyName(String(kCapitalizationToken) + GetLastNamePattern()) : GetLastName());
 }
 
 Int CharacterGenerator::GenerateAge() const

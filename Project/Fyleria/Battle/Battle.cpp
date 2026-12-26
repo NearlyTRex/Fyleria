@@ -152,7 +152,7 @@ const CharacterAction& Battle::GetAction(Int iIndex) const
     {
         return GetActions().at(iIndex);
     }
-    THROW_RUNTIME_ERROR("Invalid action index '" + STDToString(iIndex) + "'");
+    throw GeneralError("Invalid action index '" + STDToString(iIndex) + "'");
 }
 
 CharacterAction& Battle::GetAction(Int iIndex)

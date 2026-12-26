@@ -53,11 +53,12 @@ file(GLOB_RECURSE FYLERIA_LIB_SOURCES CONFIGURE_DEPENDS
     Window/*.cpp)
 # The old Setup.py wrote the version into the source tree
 list(FILTER FYLERIA_LIB_SOURCES EXCLUDE REGEX "/Utility/Version\\.cpp$")
-add_library(FyleriaLib STATIC ${FYLERIA_LIB_SOURCES} "${FYLERIA_GENERATED_DIR}/Utility/Version.cpp")
+# The modernised headers each compile on their own too (cmake/FyleriaModernised.cmake)
+add_library(FyleriaLib STATIC ${FYLERIA_LIB_SOURCES} "${FYLERIA_GENERATED_DIR}/Utility/Version.cpp"
+    ${FYLERIA_HEADER_CHECKS})
 target_include_directories(FyleriaLib PUBLIC "${FYLERIA_GENERATED_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}")
-# The tests build with warnings as errors, which the engine's modules don't
-# meet until each is brought up to the same standard; until then they reach
-# its headers as system headers
+# legacy: the tests reach the engine's headers as system headers, as its modules don't meet
+#   the tests' warnings as errors until each is brought up to the standard
 set_target_properties(FyleriaLib PROPERTIES SYSTEM TRUE)
 find_package(Threads REQUIRED)
 target_link_libraries(FyleriaLib PUBLIC

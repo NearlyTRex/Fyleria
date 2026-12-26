@@ -12,6 +12,7 @@
 #include "CharacterData/CharacterBattleData.h"
 #include "CharacterData/CharacterSkillData.h"
 #include "Utility/Macros.h"
+#include "Utility/Types.h"
 #include "Utility/Json.h"
 
 namespace Gecko

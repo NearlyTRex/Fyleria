@@ -73,7 +73,7 @@ public:
         String sBranchName = GetBranchFromLeaf(sLeafName);
         if(sBranchName.empty())
         {
-            THROW_RUNTIME_ERROR("Specified leaf '" + sLeafName + "' was not found on any branches");
+            throw GeneralError("Specified leaf '" + sLeafName + "' was not found on any branches");
         }
         return GetLeaf(sBranchName, sLeafName);
     }

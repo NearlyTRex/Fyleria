@@ -21,7 +21,7 @@ Save::Save(const Json& jsonData)
 
 Save::Save(const String& jsonString)
 {
-    from_json(JsonParse(jsonString), *this);
+    from_json(Json::parse(jsonString), *this);
 }
 
 Save::~Save()

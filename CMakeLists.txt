@@ -20,6 +20,7 @@ endif()
 list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 include(FyleriaOutput)
 include(FyleriaTools)
+include(FyleriaModernised)
 
 # Third party
 add_subdirectory(Project/Libs)

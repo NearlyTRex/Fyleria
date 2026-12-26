@@ -18,7 +18,7 @@ void BattleManager::CreateBattle(const String& sBattleName)
     // Check if battle exists
     if(DoesBattleExist(sBattleName))
     {
-        THROW_RUNTIME_ERROR("Battle '" + sBattleName + "' was already registered");
+        throw GeneralError("Battle '" + sBattleName + "' was already registered");
     }
 
     // Create a new battle
@@ -31,7 +31,7 @@ void BattleManager::UnloadBattle(const String& sBattleName)
     // Check if battle exists
     if(!DoesBattleExist(sBattleName))
     {
-        THROW_RUNTIME_ERROR("Battle '" + sBattleName + "' was not registered");
+        throw GeneralError("Battle '" + sBattleName + "' was not registered");
     }
 
     // Unload battle
@@ -50,7 +50,7 @@ const Battle& BattleManager::GetBattle(const String& sBattleName) const
     // Check if battle exists
     if(!DoesBattleExist(sBattleName))
     {
-        THROW_RUNTIME_ERROR("Battle '" + sBattleName + "' was not registered");
+        throw GeneralError("Battle '" + sBattleName + "' was not registered");
     }
 
     // Get battle

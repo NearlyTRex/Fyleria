@@ -9,6 +9,8 @@
 #include "Character/Character.h"
 #include "Stat/StatChange.h"
 #include "Utility/FantasyName.h"
+#include "Utility/Types.h"
+#include "Utility/Macros.h"
 #include "Utility/Json.h"
 #include "Application/Application.h"
 
@@ -42,13 +44,13 @@ void SkillManager::LoadSkillTreesIntoMemory()
     auto fnFileLoader = [&](const String& sBranchFile, const String& sFileRoot) -> Json
     {
         // Log loading of JSON data
-        LOG_FORMAT_STATEMENT("Loading skill file '{}'", sBranchFile.c_str());
+        LogInfo("Loading skill file '{}'", sBranchFile.c_str());
 
         // Read json data
         Json jsonData;
         if(!ReadJsonFile(sBranchFile, jsonData, sFileRoot))
         {
-            THROW_RUNTIME_ERROR("Could not load data from '" + sBranchFile + "'");
+            throw GeneralError("Could not load data from '" + sBranchFile + "'");
         }
         return jsonData;
     };

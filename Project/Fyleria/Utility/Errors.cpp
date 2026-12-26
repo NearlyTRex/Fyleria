@@ -1,15 +1,18 @@
-// Fyleria Engine
-// Copyright (c) 2019 Go Go Gecko Productions. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+// SPDX-License-Identifier: BSD-2-Clause
 
-// Internal includes
 #include "Utility/Errors.h"
 
-namespace Gecko
-{
+#include <source_location>
+#include <stdexcept>
+#include <string>
 
-// Types
-MAKE_ENUM_CONVERTERS_IMPL(ErrorCode);
+namespace Gecko {
 
-};
+GeneralError::GeneralError(const std::string &message, std::source_location where)
+    : std::runtime_error(message), where_(where) {}
+
+const std::source_location &GeneralError::Where() const noexcept {
+    return where_;
+}
+
+} // namespace Gecko

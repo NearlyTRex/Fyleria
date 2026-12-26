@@ -161,8 +161,8 @@ String FileManager::GetUriPath(const String& sPath, const String& sFileRoot /*= 
         sFullPath = JoinPaths(sFileRoot, sPath);
     }
 
-    // Ignored characters for URI
-    const UByteArray vIgnoreChars = {'/', ':', '-', '_', '~', '.'};
+    // Characters a file URI keeps as they are
+    const String sKeptChars = "/:-_~.";
 
     // Get URI prefix
 #if defined(PLATFORM_OS_WINDOWS)
@@ -172,7 +172,7 @@ String FileManager::GetUriPath(const String& sPath, const String& sFileRoot /*= 
 #endif
 
     // Encode path as URI
-    String sLocation = ConvertToUrlEncodedString(BoostReplaceAllCopy(sFullPath, "\\", "/"), vIgnoreChars);
+    String sLocation = ConvertToUrlEncodedString(BoostReplaceAllCopy(sFullPath, "\\", "/"), sKeptChars);
     return sPrefix + sLocation;
 }
 

@@ -52,7 +52,7 @@ private:
     void CheckDataDirectory();
 
     // Initialize subsystems
-    void InitializeLogging(const String& sLogName, LoggingLevelType eLogLevel);
+    void InitializeLogging(const String& sLogName, LogLevel eLogLevel);
     void InitializeConfig(const String& sConfigName, const String& sConfigFile);
     void InitializeSaves();
     void InitializeTrees();

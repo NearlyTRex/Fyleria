@@ -18,8 +18,8 @@ namespace Gecko
 
     // Application logger
     extern const String APPLICATION_LOGGER_NAME;
-    extern const LoggingLevelType APPLICATION_LOGGER_LEVEL_MAIN;
-    extern const LoggingLevelType APPLICATION_LOGGER_LEVEL_TEST;
+    extern const LogLevel APPLICATION_LOGGER_LEVEL_MAIN;
+    extern const LogLevel APPLICATION_LOGGER_LEVEL_TEST;
 
     // Application config
     extern const String APPLICATION_CONFIG_NAME;

@@ -5,6 +5,7 @@
 
 // Internal includes
 #include "Utility/TreeIndex.h"
+#include "Utility/Types.h"
 #include "Utility/Json.h"
 #include "Utility/JsonMacros.h"
 #include "Utility/Macros.h"
@@ -33,7 +34,7 @@ TreeIndex::TreeIndex(const Json& jsonData)
 
 TreeIndex::TreeIndex(const String& jsonString)
 {
-    from_json(JsonParse(jsonString), *this);
+    from_json(Json::parse(jsonString), *this);
 }
 
 TreeIndex::~TreeIndex()

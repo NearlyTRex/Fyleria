@@ -21,14 +21,14 @@ BindSynchronousFunction(#name, {}, [&](const String& sReq) -> String {          
 
 #define BIND_SYNCHRONOUS_FUNCTION_ARG1(name, arg1_type, arg1_name)                                                              \
 BindSynchronousFunction(#name, {#arg1_name}, [&](const String& sReq) -> String {                                                \
-    Json jsonParams = JsonParse(sReq);                                                                                          \
+    Json jsonParams = Json::parse(sReq);                                                                                          \
     arg1_type arg1_name = jsonParams[0].template get<arg1_type>();                                                              \
     return name(arg1_name);                                                                                                     \
 });
 
 #define BIND_SYNCHRONOUS_FUNCTION_ARG1_NORETURN(name, arg1_type, arg1_name)                                                     \
 BindSynchronousFunction(#name, {#arg1_name}, [&](const String& sReq) -> String {                                                \
-    Json jsonParams = JsonParse(sReq);                                                                                          \
+    Json jsonParams = Json::parse(sReq);                                                                                          \
     arg1_type arg1_name = jsonParams[0].template get<arg1_type>();                                                              \
     name(arg1_name);                                                                                                            \
     return "";                                                                                                                  \
@@ -36,7 +36,7 @@ BindSynchronousFunction(#name, {#arg1_name}, [&](const String& sReq) -> String {
 
 #define BIND_SYNCHRONOUS_FUNCTION_ARG2(name, arg1_type, arg1_name, arg2_type, arg2_name)                                        \
 BindSynchronousFunction(#name, {#arg1_name, #arg2_name}, [&](const String& sReq) -> String {                                    \
-    Json jsonParams = JsonParse(sReq);                                                                                          \
+    Json jsonParams = Json::parse(sReq);                                                                                          \
     arg1_type arg1_name = jsonParams[0].template get<arg1_type>();                                                              \
     arg2_type arg2_name = jsonParams[1].template get<arg2_type>();                                                              \
     return name(arg1_name, arg2_name);                                                                                          \
@@ -44,7 +44,7 @@ BindSynchronousFunction(#name, {#arg1_name, #arg2_name}, [&](const String& sReq)
 
 #define BIND_SYNCHRONOUS_FUNCTION_ARG2_NORETURN(name, arg1_type, arg1_name, arg2_type, arg2_name)                               \
 BindSynchronousFunction(#name, {#arg1_name, #arg2_name}, [&](const String& sReq) -> String {                                    \
-    Json jsonParams = JsonParse(sReq);                                                                                          \
+    Json jsonParams = Json::parse(sReq);                                                                                          \
     arg1_type arg1_name = jsonParams[0].template get<arg1_type>();                                                              \
     arg2_type arg2_name = jsonParams[1].template get<arg2_type>();                                                              \
     name(arg1_name, arg2_name);                                                                                                 \
@@ -53,7 +53,7 @@ BindSynchronousFunction(#name, {#arg1_name, #arg2_name}, [&](const String& sReq)
 
 #define BIND_SYNCHRONOUS_FUNCTION_ARG3(name, arg1_type, arg1_name, arg2_type, arg2_name, arg3_type, arg3_name)                  \
 BindSynchronousFunction(#name, {#arg1_name, #arg2_name, #arg3_name}, [&](const String& sReq) -> String {                        \
-    Json jsonParams = JsonParse(sReq);                                                                                          \
+    Json jsonParams = Json::parse(sReq);                                                                                          \
     arg1_type arg1_name = jsonParams[0].template get<arg1_type>();                                                              \
     arg2_type arg2_name = jsonParams[1].template get<arg2_type>();                                                              \
     arg3_type arg3_name = jsonParams[2].template get<arg3_type>();                                                              \
@@ -62,7 +62,7 @@ BindSynchronousFunction(#name, {#arg1_name, #arg2_name, #arg3_name}, [&](const S
 
 #define BIND_SYNCHRONOUS_FUNCTION_ARG3_NORETURN(name, arg1_type, arg1_name, arg2_type, arg2_name, arg3_type, arg3_name)         \
 BindSynchronousFunction(#name, {#arg1_name, #arg2_name, #arg3_name}, [&](const String& sReq) -> String {                        \
-    Json jsonParams = JsonParse(sReq);                                                                                          \
+    Json jsonParams = Json::parse(sReq);                                                                                          \
     arg1_type arg1_name = jsonParams[0].template get<arg1_type>();                                                              \
     arg2_type arg2_name = jsonParams[1].template get<arg2_type>();                                                              \
     arg3_type arg3_name = jsonParams[2].template get<arg3_type>();                                                              \
