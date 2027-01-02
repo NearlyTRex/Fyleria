@@ -1,5 +1,5 @@
 # What ./build.sh gates runs TestRex with. Regenerate requirements-dev.txt after editing:
 #   pip-compile --generate-hashes --allow-unsafe --strip-extras -o requirements-dev.txt requirements-dev.in
-pytest-testrex[cpp,design]>=0.1.16
+pytest-testrex[cpp,design]>=0.1.21
 # The meta suite holds the repository to ruff
 ruff
