@@ -97,9 +97,9 @@ pytest==9.2.0 \
     --hash=sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588 \
     --hash=sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b
     # via pytest-testrex
-pytest-testrex==0.1.16 \
-    --hash=sha256:a49d5e7460e069329e82e915458f2c74d2f2d31bfd0c21c312e74ae761329511 \
-    --hash=sha256:f87443c67f4cfe86dc32514d3557b704cfc716617d3b1a76bcbfc60fb56e4b48
+pytest-testrex==0.1.21 \
+    --hash=sha256:35352131fc9caa94a9c1cf8063963c3b355965bf7a7c95678533868e7cd9d61c \
+    --hash=sha256:e4c2c96b9abf00adbf89284d78a139d4d8533d4adc3c23a498acc4c957e365fc
     # via -r requirements-dev.in
 ruff==0.17.6 \
     --hash=sha256:0692088e6b33455572fb18465e891b443f196e98dc1986825685c77ff6f4c5ac \
